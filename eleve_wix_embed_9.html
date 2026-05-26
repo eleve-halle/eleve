@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<!-- ÉLEVÉ Ästhetik — Behandlungstool | Wix Embed Version | Passwort: eleve2025 -->
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ÉLEVÉ Ästhetik – Behandlungstool</title>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ÉLEVÉ Aufklärung">
+
+<!-- Schriften: Cormorant Garamond + Jost (ÉLEVÉ-CI) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- jsPDF für PDF-Generierung (offline-fähig nach Erstladen) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+:root{
+  /* Puderpalette ÉLEVÉ */
+  --flieder:    #C9B8D4;
+  --rose:       #E8D5D0;
+  --champagner: #EFE3D2;
+  --taupe:      #B8A99C;
+  --warmgrau:   #6E6862;
+  --warmgrau-light: #9A938C;
+  --bg:         #FAF6F1;
+  --bg-card:    #FFFFFF;
+  --line:       #E5DDD3;
+  --ink:        #3A332D;
+  --accent:     #8E6F8B; /* dunkles Flieder für Akzente */
+  --error:      #B85450;
+  --ok:         #6B8E6F;
+}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; padding:0;}
+body{
+  font-family:'Jost', sans-serif;
+  font-weight:300;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.55;
+  letter-spacing:0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* === Brand-Header === */
+.brand-bar{
+  background:linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
+  border-bottom:1px solid var(--line);
+  padding:24px 40px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:24px;
+}
+.brand-mark{display:flex; align-items:center; gap:18px;}
+.brand-logo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;
+  font-weight:500;
+  letter-spacing:0.28em;
+  color:var(--accent);
+  line-height:1;
+  display:block;
+  user-select:none;
+}
+.brand-name{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:500;
+  font-size:28px;
+  letter-spacing:0.18em;
+  color:var(--ink);
+  line-height:1;
+}
+.brand-tag-wrapper{
+  border-left:1px solid var(--line);
+  padding-left:18px;
+  margin-left:6px;
+}
+.brand-tag{
+  font-family:'Jost', sans-serif;
+  font-weight:300;
+  font-size:10px;
+  letter-spacing:0.32em;
+  color:var(--warmgrau-light);
+  text-transform:uppercase;
+}
+@media (max-width:820px){
+  .brand-tag-wrapper{
+    border-left:none;
+    padding-left:0;
+    margin-left:0;
+  }
+}
+.doc-meta{
+  text-align:right;
+  font-size:12px;
+  color:var(--warmgrau);
+  letter-spacing:0.08em;
+}
+.doc-meta-loc{
+  margin-top:6px;
+  padding-top:6px;
+  border-top:1px solid var(--line);
+  font-size:10px;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color:var(--warmgrau-light);
+}
+.doc-meta-title{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:18px;
+  color:var(--ink);
+  letter-spacing:0.04em;
+  margin-bottom:2px;
+}
+
+/* === Layout === */
+.wrap{
+  max-width:880px;
+  margin:0 auto;
+  padding:32px 40px 120px;
+}
+
+h1.doc-title{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:400;
+  font-size:42px;
+  letter-spacing:0.02em;
+  margin:24px 0 6px;
+  color:var(--ink);
+}
+.doc-subtitle{
+  font-family:'Jost', sans-serif;
+  font-weight:300;
+  font-size:13px;
+  letter-spacing:0.24em;
+  text-transform:uppercase;
+  color:var(--warmgrau-light);
+  margin-bottom:36px;
+}
+
+section.card{
+  background:var(--bg-card);
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:32px 36px;
+  margin-bottom:20px;
+  box-shadow:0 1px 0 rgba(110,104,98,0.03);
+}
+
+h2{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:500;
+  font-size:24px;
+  margin:0 0 18px;
+  color:var(--accent);
+  letter-spacing:0.01em;
+}
+h2 .num{
+  font-family:'Jost', sans-serif;
+  font-weight:300;
+  font-size:11px;
+  letter-spacing:0.3em;
+  color:var(--taupe);
+  display:block;
+  margin-bottom:4px;
+  text-transform:uppercase;
+}
+
+h3{
+  font-family:'Jost', sans-serif;
+  font-weight:500;
+  font-size:13px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--warmgrau);
+  margin:20px 0 10px;
+}
+
+p, li{ font-size:14.5px; line-height:1.6; }
+.lead p{ margin:0 0 12px; color:var(--ink); }
+.lead p:last-child{ margin-bottom:0; }
+
+/* === Formularfelder === */
+.field-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px 24px;
+}
+.field-grid.three{ grid-template-columns:1fr 1fr 1fr; }
+
+label.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+label.field > .lbl{
+  font-size:11px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--warmgrau-light);
+  font-weight:400;
+}
+input[type=text], input[type=date], input[type=email], input[type=tel], textarea{
+  font-family:'Jost', sans-serif;
+  font-weight:400;
+  font-size:15px;
+  color:var(--ink);
+  background:transparent;
+  border:none;
+  border-bottom:1px solid var(--line);
+  padding:8px 2px 9px;
+  outline:none;
+  transition:border-color .2s ease;
+  width:100%;
+  border-radius:0;
+}
+input:focus, textarea:focus{
+  border-bottom-color:var(--accent);
+}
+textarea{
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:12px 14px;
+  resize:vertical;
+  min-height:90px;
+  line-height:1.5;
+}
+textarea:focus{ border-color:var(--accent); }
+
+/* === Checkboxen / Radios touch-tauglich === */
+.opt-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 16px;
+  margin:6px 0 4px;
+}
+.opt-list.single-col{ grid-template-columns:1fr; }
+.opt-list.three-col{ grid-template-columns:1fr 1fr 1fr; }
+
+.opt{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:2px;
+  cursor:pointer;
+  user-select:none;
+  background:#fff;
+  transition:all .15s ease;
+  min-height:46px;
+  font-size:14px;
+}
+.opt:hover{ border-color:var(--taupe); }
+.opt input{
+  width:20px; height:20px;
+  accent-color:var(--accent);
+  margin:0;
+  flex-shrink:0;
+  cursor:pointer;
+}
+.opt input:checked + span{ color:var(--ink); font-weight:400; }
+.opt:has(input:checked){
+  background:linear-gradient(135deg, var(--rose) 0%, var(--champagner) 100%);
+  border-color:var(--accent);
+}
+.opt span{ color:var(--warmgrau); font-weight:300; }
+.opt span strong{ color:var(--ink); font-weight:500; }
+.opt-sub{ font-size:12px; color:var(--warmgrau-light); font-weight:300; letter-spacing:0.02em; }
+
+.subhead{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:17px;
+  color:var(--accent);
+  margin:18px 0 8px;
+  font-weight:500;
+}
+
+/* === Aufklärungstext-Bereich === */
+.legal-text{
+  background:linear-gradient(180deg, #FFFFFF 0%, #FBF7F1 100%);
+}
+.legal-text p, .legal-text li{
+  font-size:13.5px;
+  line-height:1.65;
+  color:var(--warmgrau);
+}
+.legal-text strong{ color:var(--ink); font-weight:500; }
+.legal-text ul{ padding-left:20px; margin:8px 0 14px; }
+.legal-text ul ul{ margin:4px 0 8px; }
+.legal-text li{ margin-bottom:4px; }
+
+.divider{
+  height:1px;
+  background:linear-gradient(90deg, transparent 0%, var(--line) 20%, var(--line) 80%, transparent 100%);
+  margin:24px 0;
+}
+
+/* === Einwilligung === */
+.consent-box{
+  border:1px solid var(--accent);
+  background:linear-gradient(135deg, #FFFFFF 0%, var(--champagner) 200%);
+  padding:24px 28px;
+  border-radius:2px;
+  margin-bottom:20px;
+}
+.consent-box .check-line{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:10px 0;
+  font-size:14px;
+  color:var(--ink);
+}
+.consent-box .check-line input{
+  width:22px; height:22px;
+  accent-color:var(--accent);
+  margin-top:1px;
+  flex-shrink:0;
+}
+.consent-box strong{ color:var(--accent); font-weight:500; }
+
+/* === Signatur-Pads === */
+.sig-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+@media (max-width:720px){ .sig-grid{ grid-template-columns:1fr; } }
+
+.sig-block{
+  display:flex; flex-direction:column;
+}
+.sig-label{
+  font-size:11px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--warmgrau-light);
+  margin-bottom:8px;
+}
+.sig-pad-wrap{
+  position:relative;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:2px;
+  height:160px;
+  overflow:hidden;
+}
+.sig-pad{
+  width:100%; height:100%;
+  display:block;
+  touch-action:none;
+  cursor:crosshair;
+}
+.sig-placeholder{
+  position:absolute;
+  bottom:14px; left:18px; right:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  pointer-events:none;
+  font-size:12px;
+  color:var(--warmgrau-light);
+  font-style:italic;
+  letter-spacing:0.04em;
+}
+.sig-line{
+  position:absolute;
+  bottom:42px; left:14px; right:14px;
+  height:1px;
+  background:var(--line);
+  pointer-events:none;
+}
+.sig-clear{
+  background:transparent;
+  border:none;
+  color:var(--warmgrau-light);
+  font-family:'Jost', sans-serif;
+  font-size:11px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  cursor:pointer;
+  padding:6px 0 0;
+  margin-top:6px;
+  align-self:flex-start;
+  transition:color .15s ease;
+}
+.sig-clear:hover{ color:var(--accent); }
+
+.sig-meta{
+  display:flex; gap:14px;
+  margin-top:8px;
+  font-size:11px;
+  color:var(--warmgrau-light);
+  letter-spacing:0.08em;
+}
+
+/* === Action-Bar === */
+.action-bar{
+  position:sticky;
+  bottom:0;
+  background:linear-gradient(180deg, rgba(250,246,241,0) 0%, var(--bg) 30%);
+  padding:32px 0 24px;
+  margin-top:32px;
+  display:flex;
+  gap:14px;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  z-index:10;
+}
+button.btn{
+  font-family:'Jost', sans-serif;
+  font-weight:400;
+  font-size:13px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  padding:16px 32px;
+  border-radius:2px;
+  cursor:pointer;
+  border:1px solid var(--accent);
+  transition:all .2s ease;
+  min-height:52px;
+}
+button.btn-primary{
+  background:var(--accent);
+  color:#fff;
+}
+button.btn-primary:hover{ background:#7A5C77; }
+button.btn-primary:disabled{
+  background:var(--warmgrau-light);
+  border-color:var(--warmgrau-light);
+  cursor:not-allowed;
+  opacity:0.6;
+}
+button.btn-secondary{
+  background:transparent;
+  color:var(--accent);
+}
+button.btn-secondary:hover{ background:var(--rose); }
+
+button.btn-ghost{
+  background:transparent;
+  color:var(--warmgrau);
+  border-color:var(--line);
+}
+button.btn-ghost:hover{ color:var(--accent); border-color:var(--accent); }
+
+/* === Hinweis-Banner === */
+.notice{
+  background:var(--champagner);
+  border-left:3px solid var(--taupe);
+  padding:14px 18px;
+  margin-bottom:20px;
+  font-size:13px;
+  color:var(--warmgrau);
+  font-style:italic;
+}
+
+/* === Footer === */
+.foot{
+  text-align:center;
+  font-size:11px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--warmgrau-light);
+  padding:28px 0 12px;
+  margin-top:20px;
+}
+
+/* === Status-Toast === */
+.toast{
+  position:fixed;
+  top:24px; left:50%;
+  transform:translateX(-50%) translateY(-120%);
+  background:var(--ink);
+  color:#fff;
+  padding:14px 24px;
+  border-radius:2px;
+  font-size:13px;
+  letter-spacing:0.08em;
+  z-index:1000;
+  transition:transform .3s ease;
+  box-shadow:0 8px 24px rgba(0,0,0,0.2);
+}
+.toast.show{ transform:translateX(-50%) translateY(0); }
+.toast.error{ background:var(--error); }
+.toast.success{ background:var(--ok); }
+
+/* === Tablet-Optimierung === */
+@media (max-width:820px){
+  .brand-bar{ padding:20px 24px; flex-direction:column; align-items:flex-start; gap:12px;}
+  .doc-meta{ text-align:left; }
+  .wrap{ padding:24px 20px 100px; }
+  section.card{ padding:24px 20px; }
+  h1.doc-title{ font-size:32px; }
+  .field-grid, .field-grid.three{ grid-template-columns:1fr; }
+  .opt-list, .opt-list.three-col{ grid-template-columns:1fr; }
+  .action-bar{ justify-content:stretch; }
+  .action-bar button{ flex:1; padding:16px 12px; font-size:12px; }
+}
+
+@media print{
+  .action-bar, .sig-clear, .toast{ display:none !important; }
+  body{ background:#fff; }
+  section.card{ box-shadow:none; break-inside:avoid; }
+}
+
+
+</style>
+
+<!-- Wix iframe height auto-resize -->
+<script>
+function notifyWixHeight() {
+  const h = document.body.scrollHeight;
+  window.parent.postMessage({ type: 'wix-iframe-height', height: h }, '*');
+}
+window.addEventListener('load', notifyWixHeight);
+window.addEventListener('resize', notifyWixHeight);
+setInterval(notifyWixHeight, 800);
+</script>
+</head>
+<body>
+
+
+
+<!-- Brand-Header -->
+<header class="brand-bar">
+  <span class="brand-logo-text">ÉLEVÉ</span>
+  <div class="doc-meta">
+    <div class="doc-meta-title">Patientenaufklärung</div>
+    <div>Botulinumtoxin · Behandlungsdokumentation</div>
+    <div class="doc-meta-loc">Halle (Saale)</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1 class="doc-title">Aufklärung &amp; Einwilligung</h1>
+  <div class="doc-subtitle">Behandlung mit Botulinumtoxin</div>
+
+
+  <!-- 00. Datenschutzhinweis -->
+  <section class="card">
+    <h2><span class="num">00 · Datenschutz</span>Hinweis zur Datenverarbeitung</h2>
+    <p style="font-size:13.5px; line-height:1.7; color:var(--warmgrau); margin:0 0 14px;">
+      Im Rahmen Ihrer Behandlung verarbeiten wir folgende personenbezogene Daten: Name, Geburtsdatum, Kontaktdaten sowie behandlungsbezogene Gesundheitsdaten (Anamnese, Behandlungsplan, Dokumentation).
+    </p>
+    <p style="font-size:13.5px; line-height:1.7; color:var(--warmgrau); margin:0 0 14px;">
+      <strong>Zweck &amp; Rechtsgrundlage:</strong> Die Verarbeitung erfolgt zur Durchführung und Dokumentation der medizinischen Behandlung sowie zur Erfüllung gesetzlicher Aufbewahrungspflichten (Art. 9 Abs. 2 lit. h DSGVO i.V.m. §§ 630a ff. BGB, §10 MBO-Ä). Die Honorarvereinbarung und Rechnungsstellung erfolgt auf Basis von Art. 6 Abs. 1 lit. b DSGVO.
+    </p>
+    <p style="font-size:13.5px; line-height:1.7; color:var(--warmgrau); margin:0 0 14px;">
+      <strong>Verantwortliche:</strong> Wiebke Wedler · ÉLEVÉ Ästhetik · Halle (Saale)
+    </p>
+    <p style="font-size:13.5px; line-height:1.7; color:var(--warmgrau); margin:0 0 14px;">
+      <strong>Speicherdauer:</strong> Behandlungsunterlagen werden gemäß gesetzlicher Aufbewahrungspflicht mindestens 10 Jahre aufbewahrt. Rechnungsbelege werden 10 Jahre steuerrechtlich aufbewahrt.
+    </p>
+    <p style="font-size:13.5px; line-height:1.7; color:var(--warmgrau); margin:0 0 18px;">
+      <strong>Ihre Rechte:</strong> Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) sowie Datenübertragbarkeit (Art. 20 DSGVO). Beschwerden können Sie an die zuständige Datenschutzaufsichtsbehörde richten (Landesbeauftragter für Datenschutz Sachsen-Anhalt).
+    </p>
+    <div class="consent-box">
+      <label class="check-line">
+        <input type="checkbox" data-key="con_datenschutz">
+        <span>Ich habe den Datenschutzhinweis gelesen und zur Kenntnis genommen. Ich bin damit einverstanden, dass meine personenbezogenen Daten und Gesundheitsdaten zum Zweck der Behandlungsdokumentation und Abrechnung verarbeitet und für die gesetzlich vorgeschriebene Dauer gespeichert werden.</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- 1. Patientendaten -->
+  <section class="card">
+    <h2><span class="num">01 · Patientin</span>Persönliche Angaben</h2>
+    <div class="field-grid">
+      <label class="field">
+        <span class="lbl">Vorname</span>
+        <input type="text" data-key="p_vorname" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="lbl">Nachname</span>
+        <input type="text" data-key="p_nachname" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="lbl">Geburtsdatum</span>
+        <input type="date" data-key="p_geb">
+      </label>
+      <label class="field">
+        <span class="lbl">Telefon</span>
+        <input type="tel" data-key="p_tel" autocomplete="off">
+      </label>
+      <label class="field" style="grid-column:1 / -1;">
+        <span class="lbl">Anschrift (Straße, PLZ, Ort)</span>
+        <input type="text" data-key="p_adresse" autocomplete="off">
+      </label>
+      <label class="field" style="grid-column:1 / -1;">
+        <span class="lbl">E-Mail (für Versand des Aufklärungsbogens)</span>
+        <input type="email" data-key="p_email" autocomplete="off" inputmode="email">
+      </label>
+    </div>
+  </section>
+
+  <!-- 2. Aufklärungstext (Nelly 1:1) -->
+  <section class="card legal-text">
+    <h2><span class="num">02 · Aufklärung</span>Begriffserklärung</h2>
+    <p>Bei Botulinumtoxin handelt es sich um ein Neurotoxin, das die Reizweiterleitung zwischen Nerv und Muskel unterbricht. Die behandelten Muskeln werden dadurch vorübergehend entspannt – die darüberliegende Haut kann sich nicht mehr in Falten legen. Das Präparat wird in vielen medizinischen Bereichen eingesetzt, etwa bei Migräne, bei Muskel- und Gefäßkrämpfen oder bei übermäßiger Schweißbildung (Hyperhidrose). Verabreicht wird es schmerzarm über mehrere Injektionen mit sehr feinen Nadeln in oder unter die Haut. Wie lange die Wirkung anhält, ist individuell verschieden und liegt im Schnitt bei rund sechs Monaten.</p>
+
+    <h3>Der Behandlungsgrund</h3>
+    <p>Botulinumtoxin verhindert gezielt, dass sich bestimmte Muskeln zusammenziehen. Damit lassen sich beispielsweise eine chronisch verspannte Kaumuskulatur und die daraus folgende Masseterhypertrophie oder das nächtliche Zähneknirschen (Bruxismus) lockern. Auch die Aktivität der Schweißdrüsen kann gedrosselt werden. In der Faltentherapie sorgt das gezielte Entspannen der mimischen Muskulatur dafür, dass sich die Haut darüber glättet. Mit den Jahren nimmt das Hautvolumen und ihre Elastizität nämlich ab, weil die körpereigene Produktion von Kollagen und Elastin natürlicherweise zurückgeht – beim Anspannen der Muskulatur bilden sich dadurch Falten. Eine Entspannung dieser Muskeln wirkt der Faltenbildung entgegen und kann bestehende Falten mildern. Darüber hinaus lassen sich Asymmetrien der Augenmuskeln (Strabismus) ausgleichen, und auch einige neurologische Beschwerden wie Spannungskopfschmerzen sprechen auf die Therapie an.</p>
+
+    <div class="divider"></div>
+
+    <p>In vielen Fällen erfolgt die Anwendung von Botulinumtoxin als sogenannter Off-Label-Use: Das Mittel ist für die konkrete Behandlung nicht offiziell zugelassen, wird in dieser Indikation aber regelhaft eingesetzt. Ob die Kosten übernommen werden, hängt davon ab, wie medizinisch notwendig der Eingriff ist. Bei rein ästhetischen Korrekturwünschen tragen die gesetzlichen Krankenkassen die Kosten für die Behandlung und mögliche Folgesitzungen in der Regel nicht.</p>
+
+    <div class="divider"></div>
+
+    <h3>Exkurs zur Faltentherapie</h3>
+    <p>Da eine Falte gleichzeitig auch eine Bruchlinie der Haut – also eine kleine Narbe – ist, kann nach der Behandlung ein feiner Strich sichtbar bleiben. Eine Garantie dafür, dass das Ergebnis Ihren ästhetischen Vorstellungen vollständig entspricht, gibt es nicht. Bei wiederholter Anwendung kann sich der Körper Antikörper gegen das Präparat bilden, wodurch es schneller abgebaut und die Wirkdauer kürzer wird; in solchen Fällen wird auf ein anderes Präparat gewechselt. Als Alternative zur Botulinumtoxin-Behandlung kommt eine operative Blockade der Muskulatur in Betracht. Tiefere Falten lassen sich auch mit Fillern wie Hyaluronsäure oder Calcium-Hydroxylapatit behandeln, die ein Auffüllen bewirken. Bei Faltennarben im oberen Gesichtsdrittel kann eine Kombination aus Botulinumtoxin und Filler-Unterspritzung sinnvoll sein: Die faltenbildende Mimik wird ruhiggestellt, gleichzeitig werden vorhandene Falten aufgepolstert. Feinere Falten lassen sich zudem mit Laser, chemischem Peeling, Microdermabrasion oder Microneedling angehen. Sehr ausgeprägte Falten erfordern in manchen Fällen einen operativen Eingriff in Form eines Faceliftings.</p>
+
+    <div class="divider"></div>
+
+    <h3>Der Behandlungsablauf</h3>
+    <p>Die Injektionen erfolgen mit feinen Nadeln und nehmen rund 10 bis 20 Minuten in Anspruch. Da die Behandlung üblicherweise als gut erträglich empfunden wird, genügt in vielen Fällen das Auftragen einer betäubenden Creme im Behandlungsareal. Während der Injektion kann ein kurzes Spannungsgefühl auftreten, die Einstichstelle bleibt jedoch unauffällig. Die Wirkung beginnt nach etwa vier Tagen und ist nach zehn bis vierzehn Tagen vollständig ausgebildet. Nach vier bis sechs Monaten lässt der Effekt wieder nach; eine Auffrischung ist bei nachlassender Wirkung oder frühestens nach zwölf Wochen möglich. Im Anschluss an die Sitzung sind Sie in der Regel direkt wieder arbeits- und gesellschaftsfähig.</p>
+    <p>Im Folgenden ist ein beispielhafter Sitzungsablauf skizziert. Das genaue Vorgehen stimmt Ihre Ärztin individuell auf Ihre Situation ab und erläutert es Ihnen vor dem Eingriff.</p>
+    <p><strong>So läuft Ihre Behandlungssitzung ab</strong></p>
+    <ul>
+      <li>Bei Bedarf örtliche Betäubung mit einer Creme</li>
+      <li>Injektion des Präparats mit feinen Kanülen in die zu behandelnden Areale</li>
+    </ul>
+    <p>Direkt im Anschluss an die Behandlung sind Sie üblicherweise wieder voll arbeits- und gesellschaftsfähig. Bitte beachten Sie die nachstehenden Verhaltensregeln.</p>
+  </section>
+
+  <!-- 3. Geplante Behandlungen -->
+  <section class="card">
+    <h2><span class="num">03 · Behandlungsplan</span>Geplante Behandlungen</h2>
+    <p style="font-size:13.5px; color:var(--warmgrau); margin:0 0 14px;">Bitte alle Behandlungen ankreuzen, die heute durchgeführt werden. Mehrfachauswahl möglich. Mimische Muskelgruppen sind funktionell verknüpft – die Kombination mehrerer Areale ergibt häufig das harmonischste Ergebnis.</p>
+
+    <p class="subhead">Oberes Gesicht</p>
+    <div class="opt-list">
+      <label class="opt"><input type="checkbox" data-key="beh_stirn"><span><strong>Stirnfalten</strong> <span class="opt-sub">· Frontalis</span></span></label>
+      <label class="opt"><input type="checkbox" data-key="beh_glabella"><span><strong>Zornesfalte</strong> <span class="opt-sub">· Glabella</span></span></label>
+      <label class="opt"><input type="checkbox" data-key="beh_kraehen"><span><strong>Krähenfüße</strong> <span class="opt-sub">· Periorbital</span></span></label>
+      <label class="opt"><input type="checkbox" data-key="beh_bunny"><span><strong>Bunny Lines</strong> <span class="opt-sub">· Nasenrücken</span></span></label>
+      <label class="opt"><input type="checkbox" data-key="beh_browlift"><span><strong>Augenbrauenlifting</strong> <span class="opt-sub">· Brow Lift</span></span></label>
+    </div>
+
+    <p class="subhead">Unteres Gesicht & Hals</p>
+    <div class="opt-list">
+      <label class="opt"><input type="checkbox" data-key="beh_lipflip"><span><strong>Lip Flip</strong> <span class="opt-sub">· Oberlippe</span></span></label>
+      <label class="opt"><input type="checkbox" data-key="beh_erdbeere"><span><strong>Erdbeerkinn</strong> <span class="opt-sub">· Mentalis</span></span></label>
+      <label class="opt"><input type="checkbox" data-key="beh_gummysmile"><span><strong>Gummy Smile</strong> <span class="opt-sub">· Oberlippenheber</span></span></label>
+      <label class="opt"><input type="checkbox" data-key="beh_platysma"><span><strong>Platysma</strong> <span class="opt-sub">· Nefertiti Lift</span></span></label>
+    </div>
+
+    <p class="subhead">Therapeutisch</p>
+    <div class="opt-list">
+      <label class="opt"><input type="checkbox" data-key="beh_bruxismus"><span><strong>Bruxismus</strong> <span class="opt-sub">· Kieferentspannung</span></span></label>
+      <label class="opt"><input type="checkbox" data-key="beh_migraene"><span><strong>Migräne</strong> <span class="opt-sub">· Kopf/Nacken nach Schema</span></span></label>
+      <label class="opt"><input type="checkbox" data-key="beh_hyperhidrose"><span><strong>Hyperhidrose</strong> <span class="opt-sub">· Achseln</span></span></label>
+      <label class="opt"><input type="checkbox" data-key="beh_hartspann"><span><strong>Muskulärer Hartspann</strong> <span class="opt-sub">· Schulter/Nacken</span></span></label>
+    </div>
+
+    <p class="subhead" style="margin-top:24px;">Sonstige / Anmerkungen zur Lokalisation</p>
+    <label class="field">
+      <span class="lbl">Optional: weitere Areale, Seitenangaben, Besonderheiten</span>
+      <input type="text" data-key="beh_sonst_text" autocomplete="off" placeholder="z.B. nur rechte Stirnhälfte, zusätzlich Nasenwurzel …">
+    </label>
+  </section>
+
+  <!-- 4. Risiken (Kurzfassung verlinkt mit voller Aufklärung) -->
+  <section class="card legal-text">
+    <h2><span class="num">04 · Risiken</span>Mögliche Nebenwirkungen und Komplikationen</h2>
+
+    <p><strong>Schwellungen, Rötungen & Schmerzen.</strong> Schwellungen, Rötungen und kleinere Blutergüsse zählen zu den typischen Nebenwirkungen. Wiederholtes Kühlen mit handelsüblichen Kühlkompressen lindert diese Beschwerden meist zuverlässig. In der Regel klingen sie innerhalb weniger Tage von selbst ab; gegen Schmerzen helfen gängige Schmerzmittel, zu denen wir Sie bei Bedarf gerne beraten. Bei ungewöhnlich starken oder lang anhaltenden Beschwerden sollten Sie sich umgehend bei Ihrer Ärztin melden.</p>
+
+    <p><strong>Unwohlsein & Schleimhauttrockenheit.</strong> Ein leichtes Unwohlsein, Müdigkeit sowie Glieder- oder Kopfschmerzen können nach der Behandlung auftreten. Auch eine vorübergehende Trockenheit von Mund, Schleimhäuten oder Augen ist möglich. Diese Reaktionen verschwinden in aller Regel rasch von alleine.</p>
+
+    <p><strong>Hautverletzung, -veränderung & Infektion.</strong> Durch die Nadeln können kleine Verletzungen entstehen, die meist von selbst abheilen. In seltenen Fällen kommt es zu einer Folgeinfektion des betroffenen Areals oder, im schlimmsten Fall, zu einem Absterben des Gewebes (Gewebenekrose). Dann kann eine medikamentöse (z.B. mit Antibiotika) oder operative Nachbehandlung nötig werden. Sehr selten entwickelt sich daraus eine Blutvergiftung (Sepsis), die intensivmedizinisch versorgt werden muss. Dauerhafte Hautveränderungen wie Knötchenbildung, Verhärtungen, Verfärbungen, Narben oder Gewebeschwund treten nur in Ausnahmefällen auf.</p>
+
+    <p><strong>Beeinträchtigung von Funktion & Ästhetik.</strong> Wenn das Botulinumtoxin Muskelpartien erreicht, die nicht behandelt werden sollten, werden auch diese entspannt – es kann zu unerwünschten Lähmungen kommen, etwa zu einem hängenden Oberlid. Da die Wirkung jedoch nur zeitweise anhält, sind solche Effekte ebenfalls nicht dauerhaft. Individuelle Risiken werden im Vorfeld gemeinsam mit Ihnen besprochen.</p>
+
+    <p><strong>Allergien, Überempfindlichkeit oder Unverträglichkeit.</strong> Der Kontakt mit dem Präparat kann vorübergehend zu Schwellungen, Juckreiz, Hautausschlag, Erbrechen oder ähnlichen Symptomen führen. Sehr selten kommt es zu einer schweren allergischen Reaktion (anaphylaktischer Schock) oder einem akuten Kreislaufversagen, was eine intensivmedizinische Versorgung erforderlich macht.</p>
+
+    <p><strong>Herpesreaktivierung.</strong> Ein bestehender Herpes kann durch die Behandlung erneut aktiviert werden – es können Herpesbläschen im Bereich der Injektionsstelle erscheinen. In den meisten Fällen heilen diese binnen weniger Tage von selbst ab; gegebenenfalls werden sie medikamentös behandelt.</p>
+
+    <p><strong>Nervenschädigungen.</strong> Im Zuge der Behandlung können Nerven beeinträchtigt werden, was zu länger anhaltender Taubheit oder Überempfindlichkeit im behandelten Areal führen kann. Diese Empfindungsstörungen sind in der Regel vorübergehend, in seltenen Fällen können jedoch dauerhafte Gefühlsstörungen oder eine sichtbar eingeschränkte Mimik zurückbleiben.</p>
+
+    <p><strong>Gewebeschädigungen.</strong> Sollte das Präparat versehentlich in Muskeln oder Blutgefäße gelangen, sind je nach Behandlungsareal Muskelfunktionsstörungen oder eine verminderte Durchblutung mit Absterben einzelner Zellen möglich. In solchen Fällen kann ein operativer Eingriff im Anschluss notwendig werden.</p>
+
+    <p><strong>Sehstörungen.</strong> Wird im Bereich rund um die Augen (periorbital) behandelt, können Sehstörungen, ein Schielen, eine gestörte Tränenproduktion oder ein erhöhter Augeninnendruck (Glaukom) auftreten. Gegebenenfalls ist eine zusätzliche Behandlung durch eine Augenärztin oder einen Augenarzt erforderlich.</p>
+
+    <p><strong>Atemlähmung.</strong> In sehr seltenen Fällen kann es zu einer lebensbedrohlichen Atemlähmung kommen, wenn das Präparat versehentlich in ein Blutgefäß gelangt.</p>
+  </section>
+
+  <!-- 5. Verhaltensregeln -->
+  <section class="card legal-text">
+    <h2><span class="num">05 · Verhaltensregeln</span>Vor und nach der Behandlung</h2>
+
+    <h3>Vor der Behandlung</h3>
+    <ul>
+      <li><strong>Wichtige Dokumente:</strong> Bringen Sie zum Termin einen aktuellen Medikationsplan mit – auch über Medikamente, die nur gelegentlich eingenommen werden. Ebenso hilfreich sind alle relevanten Vorbefunde wie Arztbriefe, Untersuchungsergebnisse oder Röntgenbilder.</li>
+      <li><strong>Medikamente:</strong> Setzen Sie laufende Medikamente keinesfalls eigenmächtig ab – das geschieht ausschließlich nach Rücksprache mit einer Ärztin. Über Mittel, die vor der Behandlung einzunehmen sind, werden Sie rechtzeitig informiert.</li>
+      <li><strong>Sonne, Solarium und Sauna:</strong> In den Tagen vor dem Eingriff sollten Sie auf intensives Sonnenbaden, Solarium und Saunabesuche verzichten.</li>
+      <li><strong>Alkohol und Rauchen:</strong> Verzichten Sie am Behandlungstag auf Alkohol und Nikotin. Beides kann die Wundheilung verzögern und das Risiko für Blutgerinnsel erhöhen.</li>
+      <li><strong>Körperliche Schonung:</strong> Erscheinen Sie ausgeruht zum Termin. Die Haut im Behandlungsbereich sollte gesund und frei von Verletzungen sein.</li>
+    </ul>
+
+    <h3>Nach der Behandlung</h3>
+    <ul>
+      <li><strong>Alkohol und Rauchen:</strong> Verzichten Sie nach dem Eingriff für mindestens 24 Stunden auf Alkohol und Nikotin. Andernfalls kann das Behandlungsergebnis beeinträchtigt werden, da beides die Wundheilung verzögert.</li>
+      <li><strong>Körperliche Aktivität & Massagen:</strong> Anstrengende körperliche Aktivität kann den Blutdruck steigen lassen und so Nachblutungen oder Wundheilungsstörungen begünstigen – wie lange Sie sich schonen sollten, teilt Ihnen Ihre Ärztin mit. Massagen sind in der Anfangszeit ebenfalls zu vermeiden, weil sich das Präparat sonst in benachbarte Muskelgruppen ausbreiten und dort unerwünschte Lähmungen verursachen kann.</li>
+      <li><strong>Nachblutungen, Schmerzen & Schwellungen:</strong> Leichte Nachblutungen sind selten und lassen sich durch sanften Druck stillen. Mäßige Schmerzen können mit den üblichen Schmerzmitteln aus der Hausapotheke gelindert werden. Gegen Schwellungen helfen Kühlung von außen, Schonung sowie eine leicht erhöhte Kopflagerung in der Nacht. Bei ungewöhnlich starken Beschwerden sollten Sie Kontakt zu Ihrer Ärztin aufnehmen.</li>
+      <li><strong>Hautpflege:</strong> In den ein bis zwei Wochen nach der Behandlung sollten Sie die Haut vor Hitze und UV-Strahlung schützen – meiden Sie also Sonne und Solarium. Make-up tragen Sie bitte erst auf, wenn die Einstichstellen vollständig abgeheilt sind.</li>
+    </ul>
+  </section>
+
+  <!-- 6. Ärztliche Anmerkungen -->
+  <section class="card">
+    <h2><span class="num">06 · Aufklärungsgespräch</span>Anmerkungen der Ärzt:in</h2>
+
+    <div class="field-grid">
+      <label class="field">
+        <span class="lbl">Dauer des Aufklärungsgesprächs</span>
+        <input type="text" data-key="gespraech_dauer" placeholder="z.B. 00:15:00">
+      </label>
+      <label class="field">
+        <span class="lbl">Präparat &amp; Dosierung</span>
+        <input type="text" data-key="praeparat" placeholder="z.B. Bocouture 35 IE">
+      </label>
+    </div>
+
+    <label class="field" style="margin-top:18px;">
+      <span class="lbl">Ärztliche Anmerkungen &amp; Fragen der Patientin</span>
+      <textarea data-key="anmerkungen" rows="4" placeholder="z.B. 12 h keine Kosmetik, keine sportliche Aktivität für 24 h, …"></textarea>
+    </label>
+  </section>
+
+  <!-- 7. Einwilligung & Unterschriften -->
+  <section class="card">
+    <h2><span class="num">07 · Einwilligung</span>Erklärung &amp; Unterschriften</h2>
+
+    <div class="consent-box">
+      <p style="margin-top:0; font-size:14px; color:var(--ink);">Ich wurde ausführlich über den Ablauf der Behandlung, mögliche Alternativen, Nebenwirkungen und Komplikationen sowie die nach dem Eingriff zu beachtenden Verhaltensregeln aufgeklärt. Ich hatte Gelegenheit, Fragen zu stellen, und habe auf alle meine Fragen verständliche Antworten erhalten. Über die Erfolgsaussichten des Eingriffs, mögliche Folgebehandlungen sowie die Konsequenzen einer Ablehnung wurde ich ebenfalls aufgeklärt.</p>
+
+      <label class="check-line">
+        <input type="checkbox" data-key="con_einwilligung">
+        <span><strong>Ich willige gut informiert in den Eingriff ein</strong>, habe keine weiteren Fragen und wünsche keine weitere Bedenkzeit.</span>
+      </label>
+
+      <label class="check-line">
+        <input type="checkbox" data-key="con_verhalten">
+        <span>Die Verhaltensregeln nach dem Eingriff habe ich verstanden.</span>
+      </label>
+    </div>
+
+    <div class="field-grid">
+      <label class="field">
+        <span class="lbl">Ort</span>
+        <input type="text" data-key="ort" value="Halle (Saale)">
+      </label>
+      <label class="field">
+        <span class="lbl">Datum &amp; Uhrzeit</span>
+        <input type="text" data-key="datum_zeit" readonly>
+      </label>
+    </div>
+
+    <div style="height:24px;"></div>
+
+    <div class="sig-grid">
+      <div class="sig-block">
+        <div class="sig-label">Unterschrift Patient:in</div>
+        <div class="sig-pad-wrap">
+          <canvas class="sig-pad" id="sig-pat" width="600" height="160"></canvas>
+          <div class="sig-line"></div>
+          <div class="sig-placeholder" id="sig-pat-ph">
+            <span>Mit dem Finger unterschreiben</span>
+            <span>✦</span>
+          </div>
+        </div>
+        <button type="button" class="sig-clear" data-clear="sig-pat">Unterschrift löschen</button>
+      </div>
+
+      <div class="sig-block">
+        <div class="sig-label">Unterschrift Ärzt:in · Wiebke Wedler</div>
+        <div class="sig-pad-wrap">
+          <canvas class="sig-pad" id="sig-arzt" width="600" height="160"></canvas>
+          <div class="sig-line"></div>
+          <div class="sig-placeholder" id="sig-arzt-ph">
+            <span>Mit dem Finger unterschreiben</span>
+            <span>✦</span>
+          </div>
+        </div>
+        <button type="button" class="sig-clear" data-clear="sig-arzt">Unterschrift löschen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8b. Informationsblatt für Botulinum-Behandlung (EPHIA-Vorlage) -->
+  <section class="card">
+    <h2><span class="num">08 · Informationsblatt</span>Nachsorge &amp; Hinweise</h2>
+    <p style="font-size:13.5px; color:var(--warmgrau); margin:0 0 18px;">Bitte lies die folgenden Hinweise aufmerksam durch. Das Informationsblatt wird auf Wunsch als Teil des PDFs ausgegeben.</p>
+
+    <!-- Vor der Behandlung -->
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:16px; letter-spacing:0.04em; color:var(--ink); margin:0 0 10px; font-weight:500;">Vor der Behandlung</h3>
+    <ul style="margin:0 0 18px 18px; font-size:14px; line-height:1.7; color:var(--warmgrau);">
+      <li><strong>Hautpflege:</strong> 2–3 Tage vorher keine reizenden Pflegeprodukte verwenden. Stattdessen leichte, gut verträgliche Pflege und ausreichend trinken.</li>
+      <li><strong>Make-up:</strong> Am Behandlungstag möglichst ungeschminkt erscheinen oder zum Abschminken die eigenen Utensilien mitbringen.</li>
+      <li><strong>Erste Behandlung:</strong> Bitte im Voraus mitteilen, wenn es die erste Botulinum-Behandlung ist.</li>
+    </ul>
+
+    <!-- Nach der Behandlung -->
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:16px; letter-spacing:0.04em; color:var(--ink); margin:0 0 10px; font-weight:500;">Nach der Behandlung</h3>
+    <ul style="margin:0 0 18px 18px; font-size:14px; line-height:1.7; color:var(--warmgrau);">
+      <li><strong>Direkt danach:</strong> Die Quaddeln an den Einstichstellen verschwinden meist innerhalb von 20 Minuten. Einstichstellen nicht massieren. Für die nächsten 12 Stunden kein Make-up oder Puder auftragen.</li>
+      <li><strong>Zu vermeiden (24 h):</strong> Sport, Saunagänge und intensive Gesichtsbehandlungen – diese können eine unerwünschte Verteilung des Wirkstoffs begünstigen.</li>
+      <li><strong>Mögliche Empfindungen:</strong> Ein leichtes Druck- oder Fremdheitsgefühl in den behandelten Arealen ist normal und vergeht innerhalb weniger Tage.</li>
+      <li><strong>Wirkungseintritt:</strong> Erste Effekte nach 3–5 Tagen sichtbar, volles Ergebnis nach 10–14 Tagen.</li>
+      <li><strong>Hautpflege:</strong> Sonnenschutz (LSF 50) empfohlen. Normale Hautpflege ist nach dem Abheilen der Einstichstellen möglich.</li>
+    </ul>
+
+    <div style="padding:14px 16px; background:var(--bg); border-left:3px solid var(--flieder); border-radius:0 6px 6px 0; font-size:13px; color:var(--warmgrau); line-height:1.6;">
+      Bei Fragen oder Unsicherheiten jederzeit melden.<br>
+      <strong>Wiebke Wedler · ÉLEVÉ Ästhetik · Halle (Saale)</strong>
+    </div>
+
+    <div style="margin-top:16px; display:flex; align-items:center; gap:10px;">
+      <input type="checkbox" data-key="infosheet_confirmed" id="infosheet_confirmed" style="width:18px;height:18px;flex-shrink:0;accent-color:var(--accent);">
+      <label for="infosheet_confirmed" style="font-size:13.5px; color:var(--ink); line-height:1.5; cursor:pointer;">Ich habe das Informationsblatt gelesen und verstanden. Die Nachsorgehinweise sind mir bekannt.</label>
+    </div>
+  </section>
+
+  <!-- 9. Honorarvereinbarung gem. §2 GOÄ (EPHIA-konform) -->
+  <section class="card">
+    <h2><span class="num">09 · Honorarvereinbarung</span>Vergütung gemäß §2 GOÄ</h2>
+
+    <p style="font-size:13.5px; color:var(--warmgrau); margin:0 0 18px;">Optional. Nur ausfüllen, wenn ein Honorar vereinbart wird. Vertragsgegenstand sind die in Sektion 03 angekreuzten Behandlungen. Die Honorarvereinbarung wird gesondert von der Patient:in unterschrieben.</p>
+
+    <div class="field-grid">
+      <label class="field">
+        <span class="lbl">Vereinbartes Gesamthonorar (€)</span>
+        <input type="text" data-key="honorar_betrag" inputmode="decimal" placeholder="z.B. 303,75" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="lbl">Präparat (IE)</span>
+        <input type="text" data-key="honorar_ie" inputmode="numeric" placeholder="z.B. 35" autocomplete="off">
+      </label>
+    </div>
+
+    <p class="subhead" style="margin-top:18px;">Präparat &amp; Sachkosten</p>
+    <div class="field-grid" style="margin-top:4px;">
+      <label class="field">
+        <span class="lbl">Präparatname</span>
+        <input type="text" data-key="praeparat_name" placeholder="z.B. Bocouture" autocomplete="off" value="Bocouture">
+      </label>
+      <label class="field">
+        <span class="lbl">IE pro Packung</span>
+        <input type="text" data-key="praeparat_ie_packung" inputmode="decimal" placeholder="50" autocomplete="off" value="50">
+      </label>
+      <label class="field">
+        <span class="lbl">EK pro Packung (€) <span style="font-weight:300;color:var(--warmgrau-light);">— nur intern</span></span>
+        <input type="text" data-key="praeparat_ek" inputmode="decimal" placeholder="109,13" autocomplete="off" value="109,13">
+      </label>
+      <label class="field">
+        <span class="lbl">VK / Sachkosten-Ansatz pro Packung (€)</span>
+        <input type="text" data-key="praeparat_vk" inputmode="decimal" placeholder="158,16" autocomplete="off" value="158,16">
+      </label>
+    </div>
+    <p class="subhead" style="margin-top:16px;">Abrechnungsmodus Sachkosten</p>
+    <div class="opt-list two-col" style="grid-template-columns:1fr 1fr;">
+      <label class="opt"><input type="radio" name="honorar_modus" data-key="honorar_modus_ie" checked><span><strong>Pro IE</strong> <span class="opt-sub" id="opt_sub_ie">· VK ÷ IE/Packung</span></span></label>
+      <label class="opt"><input type="radio" name="honorar_modus" data-key="honorar_modus_flasche"><span><strong>Pro Packung</strong> <span class="opt-sub" id="opt_sub_fl">· anteilig nach verbrauchten IE</span></span></label>
+    </div>
+
+    <p class="subhead" style="margin-top:18px;">GOÄ-Ziffer für Infiltrationsbehandlung</p>
+    <div class="opt-list two-col" style="grid-template-columns:1fr 1fr;">
+      <label class="opt"><input type="radio" name="honorar_goae" data-key="honorar_goae_267"><span><strong>Ziffer 267</strong> <span class="opt-sub">· Eine Körperregion</span></span></label>
+      <label class="opt"><input type="radio" name="honorar_goae" data-key="honorar_goae_268"><span><strong>Ziffer 268</strong> <span class="opt-sub">· Mehrere Regionen / beidseitig</span></span></label>
+    </div>
+
+    <p class="subhead" style="margin-top:18px;">Verrechnung Beratungsgespräch <span style="color:var(--warmgrau-light); font-weight:300; text-transform:none; letter-spacing:0;">— nur ausfüllen, wenn vorher ein Beratungsgespräch stattgefunden hat</span></p>
+    <div class="field-grid">
+      <label class="field" style="grid-column:1 / -1;">
+        <span class="lbl">Datum des Beratungsgesprächs (TT.MM.JJJJ)</span>
+        <input type="text" data-key="honorar_verrechnung_datum" placeholder="z.B. 12.05.2026" autocomplete="off">
+      </label>
+    </div>
+    <p style="font-size:12px; color:var(--warmgrau-light); margin:6px 0 0; font-style:italic;">Wenn ein Datum eingetragen ist, erscheint im PDF eine zusätzliche Verrechnungs-Zeile mit −35 €. Achte darauf, dass das oben eingegebene Gesamthonorar bereits den reduzierten Endbetrag enthält (also Behandlungspreis minus 35 €).</p>
+
+    <div class="consent-box" style="margin-top:18px;">
+      <label class="check-line">
+        <input type="checkbox" data-key="honorar_zustimmung">
+        <span><strong>Ich erkläre mich mit dem oben genannten Honorar einverstanden</strong> und schließe diese Honorarvereinbarung gemäß §2 Abs. 1 GOÄ vor Beginn der Behandlung ab. Ich wurde darüber aufgeklärt, dass eine Erstattung durch die Krankenkasse oder andere Erstattungsstellen möglicherweise nicht in vollem Umfang gewährleistet ist (§2 Abs. 2 Satz 2 GOÄ).</span>
+      </label>
+      <label class="check-line" style="margin-top:10px;">
+        <input type="checkbox" data-key="honorar_widerruf">
+        <span><strong>Ich verzichte ausdrücklich auf mein Widerrufsrecht.</strong> Mir ist bekannt, dass mir bei Verträgen, die außerhalb von Geschäftsräumen geschlossen werden, ein gesetzliches Widerrufsrecht von 14 Tagen zusteht. Da die Behandlung auf meinen ausdrücklichen Wunsch unverzüglich beginnen soll, verzichte ich hiermit ausdrücklich auf dieses Widerrufsrecht.</span>
+      </label>
+      <label class="check-line" style="margin-top:10px;">
+        <input type="checkbox" data-key="honorar_zahlung">
+        <span><strong>Zahlung sofort fällig.</strong> Das vereinbarte Honorar ist unmittelbar nach der Behandlung in bar oder per Karte (girocard / Kreditkarte) zu entrichten.</span>
+      </label>
+    </div>
+
+    <!-- Live-Vorschau der GOÄ-Aufstellung -->
+    <div id="honorar_preview" style="margin-top:24px; padding:18px 20px; background:var(--bg); border:1px solid var(--line); border-radius:6px; display:none;">
+      <div style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--warmgrau-light); margin-bottom:12px;">Kalkulations-Hilfe · nur intern · erscheint nicht im PDF</div>
+      <div id="honorar_preview_content"></div>
+    </div>
+
+    <div style="height:18px;"></div>
+
+    <div class="sig-grid">
+      <div class="sig-block">
+        <div class="sig-label">Unterschrift Patient:in · Honorarvereinbarung</div>
+        <div class="sig-pad-wrap">
+          <canvas class="sig-pad" id="sig-honorar" width="600" height="160"></canvas>
+          <div class="sig-line"></div>
+          <div class="sig-placeholder" id="sig-honorar-ph">
+            <span>Mit dem Finger unterschreiben</span>
+            <span>✦</span>
+          </div>
+        </div>
+        <button type="button" class="sig-clear" data-clear="sig-honorar">Unterschrift löschen</button>
+      </div>
+
+      <div class="sig-block">
+        <div class="sig-label">Unterschrift Ärzt:in · Honorarvereinbarung</div>
+        <div class="sig-pad-wrap">
+          <canvas class="sig-pad" id="sig-honorar-arzt" width="600" height="160"></canvas>
+          <div class="sig-line"></div>
+          <div class="sig-placeholder" id="sig-honorar-arzt-ph">
+            <span>Mit dem Finger unterschreiben</span>
+            <span>✦</span>
+          </div>
+        </div>
+        <button type="button" class="sig-clear" data-clear="sig-honorar-arzt">Unterschrift löschen</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="notice">
+    Hinweis: Alle Eingaben bleiben lokal auf diesem Tablet, bis das PDF generiert und versendet wird. Nach erfolgreichem Versand kann das Formular für die nächste Patientin zurückgesetzt werden.
+  </div>
+
+  <!-- Action Bar -->
+  <div class="action-bar">
+    <button type="button" class="btn btn-ghost" id="btn-reset">Zurücksetzen</button>
+    <button type="button" class="btn btn-secondary" id="btn-preview">PDF herunterladen</button>
+    <button type="button" class="btn btn-primary" id="btn-send">PDF erstellen &amp; per E-Mail senden</button>
+  </div>
+
+  <div class="foot">ÉLEVÉ Ästhetik · Wiebke Wedler · Halle (Saale)</div>
+</main>
+
+
+
+<div class="toast" id="toast"></div>
+
+
+
+<script>
+/* ============================================================
+   ÉLEVÉ – Patientenaufklärung Botulinum
+   ============================================================ */
+
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+/* === Alles nach vollständigem Laden initialisieren === */
+window.addEventListener('load', function initApp() {
+
+/* === Datum/Zeit live === */
+function nowString(){
+  const d = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function refreshDateTime(){
+  const el = document.querySelector('[data-key="datum_zeit"]');
+  if(el && !el.dataset.locked) el.value = nowString();
+}
+refreshDateTime();
+setInterval(refreshDateTime, 30000);
+
+/* === Toast === */
+function toast(msg, type='success', ms=3500){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(()=> t.classList.remove('show'), ms);
+}
+
+/* ============================================================
+   Signature-Pad (Touch + Mouse)
+   ============================================================ */
+class SignaturePad {
+  constructor(canvas, placeholderEl){
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.placeholder = placeholderEl;
+    this.drawing = false;
+    this.hasInk = false;
+    this.lastX = 0; this.lastY = 0;
+    this._bind();
+    // Defer setup until layout is complete (critical for iframes)
+    requestAnimationFrame(() => {
+      this._setupCanvas();
+      // Second pass in case iframe hasn't painted yet
+      setTimeout(() => this._setupCanvas(), 300);
+    });
+  }
+  _setupCanvas(){
+    const rect = this.canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    // Guard: if canvas has no size yet, skip (will retry)
+    if(rect.width < 10) return;
+    this.canvas.width  = rect.width * dpr;
+    this.canvas.height = rect.height * dpr;
+    this.ctx = this.canvas.getContext('2d'); // re-get after resize
+    this.ctx.scale(dpr, dpr);
+    this.ctx.lineCap = 'round';
+    this.ctx.lineJoin = 'round';
+    this.ctx.lineWidth = 2.2;
+    this.ctx.strokeStyle = '#3A332D';
+    this.cssWidth = rect.width;
+    this.cssHeight = rect.height;
+  }
+  _bind(){
+    const c = this.canvas;
+    // Mouse
+    c.addEventListener('mousedown', e => this._start(e.offsetX, e.offsetY));
+    c.addEventListener('mousemove', e => { if(this.drawing) this._draw(e.offsetX, e.offsetY); });
+    window.addEventListener('mouseup', () => this._end());
+    // Touch
+    c.addEventListener('touchstart', e => {
+      e.preventDefault();
+      const r = c.getBoundingClientRect();
+      const t = e.touches[0];
+      this._start(t.clientX - r.left, t.clientY - r.top);
+    }, {passive:false});
+    c.addEventListener('touchmove', e => {
+      e.preventDefault();
+      const r = c.getBoundingClientRect();
+      const t = e.touches[0];
+      if(this.drawing) this._draw(t.clientX - r.left, t.clientY - r.top);
+    }, {passive:false});
+    c.addEventListener('touchend', e => { e.preventDefault(); this._end(); }, {passive:false});
+
+    // Resize handler
+    window.addEventListener('resize', () => {
+      // Save image, resize, restore (best-effort)
+      const data = this.hasInk ? this.canvas.toDataURL() : null;
+      this._setupCanvas();
+      if(data){
+        const img = new Image();
+        img.onload = () => this.ctx.drawImage(img, 0, 0, this.cssWidth, this.cssHeight);
+        img.src = data;
+      }
+    });
+  }
+  _start(x,y){
+    this.drawing = true;
+    this.lastX = x; this.lastY = y;
+    if(this.placeholder) this.placeholder.style.display = 'none';
+  }
+  _draw(x,y){
+    this.ctx.beginPath();
+    this.ctx.moveTo(this.lastX, this.lastY);
+    this.ctx.lineTo(x, y);
+    this.ctx.stroke();
+    this.lastX = x; this.lastY = y;
+    this.hasInk = true;
+  }
+  _end(){ this.drawing = false; }
+  clear(){
+    this.ctx.clearRect(0,0,this.canvas.width, this.canvas.height);
+    this.hasInk = false;
+    if(this.placeholder) this.placeholder.style.display = 'flex';
+  }
+  toDataURL(){
+    return this.hasInk ? this.canvas.toDataURL('image/png') : null;
+  }
+  isEmpty(){ return !this.hasInk; }
+}
+
+const padPat         = new SignaturePad($('#sig-pat'),         $('#sig-pat-ph'));
+const padArzt        = new SignaturePad($('#sig-arzt'),        $('#sig-arzt-ph'));
+const padHonorar     = new SignaturePad($('#sig-honorar'),     $('#sig-honorar-ph'));
+const padHonorarArzt = new SignaturePad($('#sig-honorar-arzt'),$('#sig-honorar-arzt-ph'));
+
+$$('[data-clear]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.clear;
+    if(id === 'sig-pat')          padPat.clear();
+    if(id === 'sig-arzt')         padArzt.clear();
+    if(id === 'sig-honorar')      padHonorar.clear();
+    if(id === 'sig-honorar-arzt') padHonorarArzt.clear();
+  });
+});
+
+/* ============================================================
+   Daten sammeln
+   ============================================================ */
+function collectData(){
+  const data = {};
+  $$('[data-key]').forEach(el => {
+    const key = el.dataset.key;
+    if(el.type === 'checkbox' || el.type === 'radio') data[key] = el.checked;
+    else data[key] = el.value;
+  });
+  data._signature_patient      = padPat.toDataURL();
+  data._signature_arzt         = padArzt.toDataURL();
+  data._signature_honorar      = padHonorar.toDataURL();
+  data._signature_honorar_arzt = padHonorarArzt.toDataURL();
+  return data;
+}
+
+/* ============================================================
+   Validierung
+   ============================================================ */
+function validate(data, requireEmail=true){
+  const errors = [];
+  if(!data.p_vorname || !data.p_nachname) errors.push('Name der Patient:in');
+  if(!data.con_datenschutz) errors.push('Datenschutzhinweis bestätigen');
+  if(!data.p_geb) errors.push('Geburtsdatum');
+  if(requireEmail && !data.p_email) errors.push('E-Mail-Adresse');
+  if(!data.con_einwilligung) errors.push('Einwilligung in den Eingriff');
+  if(!data.con_verhalten) errors.push('Bestätigung der Verhaltensregeln');
+  if(!data._signature_patient) errors.push('Unterschrift der Patientin');
+  if(!data._signature_arzt) errors.push('Unterschrift der Ärztin');
+
+  // Honorarvereinbarung: nur prüfen wenn Betrag eingetragen wurde
+  const honorarBetrag = (data.honorar_betrag || '').trim();
+  if(honorarBetrag){
+    if(!data.honorar_zustimmung) errors.push('Bestätigung der Honorarvereinbarung');
+    if(!data.honorar_widerruf) errors.push('Verzicht auf Widerrufsrecht');
+    if(!data.honorar_zahlung) errors.push('Bestätigung der Zahlungsbedingung');
+    if(!data.honorar_goae_267 && !data.honorar_goae_268) errors.push('GOÄ-Ziffer 267 oder 268 wählen');
+    if(!data._signature_honorar) errors.push('Unterschrift Patient:in (Honorar)');
+    if(!data._signature_honorar_arzt) errors.push('Unterschrift Ärzt:in (Honorar)');
+  }
+  return errors;
+}
+
+/* ============================================================
+   PDF-Generierung (jsPDF)
+   ============================================================ */
+// jsPDF loaded lazily — see getJsPDF()
+
+// Safe jsPDF getter — waits for library to be available
+function getJsPDF(){
+  if(window.jspdf && window.jspdf.jsPDF) return window.jspdf.jsPDF;
+  if(window.jsPDF) return window.jsPDF;
+  return null;
+}
+
+const PAGE_W = 210, PAGE_H = 297, MARGIN = 18;
+const COL_INK = '#3A332D', COL_ACCENT = '#8E6F8B', COL_GREY = '#6E6862', COL_LIGHT = '#9A938C', COL_LINE = '#D8CFC3';
+
+
+/* Fonts removed for Wix embed */
+
+function registerEleveFonts(doc){
+  }
+
+
+/* Logos removed for Wix embed */
+
+/* ============================================================
+   PDF-Aufklärungstext (Nelly 1:1 Kurz/Vollform)
+   ============================================================ */
+const NELLY_TEXT = {
+  intro: [
+    {h: 'Begriffserklärung', t:
+      'Bei Botulinumtoxin handelt es sich um ein Neurotoxin, das die Reizweiterleitung zwischen Nerv und Muskel unterbricht. Die behandelten Muskeln werden dadurch vorübergehend entspannt – die darüberliegende Haut kann sich nicht mehr in Falten legen. Das Präparat wird in vielen medizinischen Bereichen eingesetzt, etwa bei Migräne, bei Muskel- und Gefäßkrämpfen oder bei übermäßiger Schweißbildung (Hyperhidrose). Verabreicht wird es schmerzarm über mehrere Injektionen mit sehr feinen Nadeln in oder unter die Haut. Wie lange die Wirkung anhält, ist individuell verschieden und liegt im Schnitt bei rund sechs Monaten.'
+    },
+    {h: 'Der Behandlungsgrund', t:
+      'Botulinumtoxin verhindert gezielt, dass sich bestimmte Muskeln zusammenziehen. Damit lassen sich beispielsweise eine chronisch verspannte Kaumuskulatur und die daraus folgende Masseterhypertrophie oder das nächtliche Zähneknirschen (Bruxismus) lockern. Auch die Aktivität der Schweißdrüsen kann gedrosselt werden. In der Faltentherapie sorgt das gezielte Entspannen der mimischen Muskulatur dafür, dass sich die Haut darüber glättet. Mit den Jahren nimmt das Hautvolumen und ihre Elastizität nämlich ab, weil die körpereigene Produktion von Kollagen und Elastin natürlicherweise zurückgeht – beim Anspannen der Muskulatur bilden sich dadurch Falten. Eine Entspannung dieser Muskeln wirkt der Faltenbildung entgegen und kann bestehende Falten mildern. Darüber hinaus lassen sich Asymmetrien der Augenmuskeln (Strabismus) ausgleichen, und auch einige neurologische Beschwerden wie Spannungskopfschmerzen sprechen auf die Therapie an.'
+    },
+    {h: 'Off-Label-Use & Kosten', t:
+      'In vielen Fällen erfolgt die Anwendung von Botulinumtoxin als sogenannter Off-Label-Use: Das Mittel ist für die konkrete Behandlung nicht offiziell zugelassen, wird in dieser Indikation aber regelhaft eingesetzt. Ob die Kosten übernommen werden, hängt davon ab, wie medizinisch notwendig der Eingriff ist. Bei rein ästhetischen Korrekturwünschen tragen die gesetzlichen Krankenkassen die Kosten für die Behandlung und mögliche Folgesitzungen in der Regel nicht.'
+    },
+    {h: 'Exkurs zur Faltentherapie', t:
+      'Da eine Falte gleichzeitig auch eine Bruchlinie der Haut – also eine kleine Narbe – ist, kann nach der Behandlung ein feiner Strich sichtbar bleiben. Eine Garantie dafür, dass das Ergebnis Ihren ästhetischen Vorstellungen vollständig entspricht, gibt es nicht. Bei wiederholter Anwendung kann sich der Körper Antikörper gegen das Präparat bilden, wodurch es schneller abgebaut und die Wirkdauer kürzer wird; in solchen Fällen wird auf ein anderes Präparat gewechselt. Als Alternative zur Botulinumtoxin-Behandlung kommt eine operative Blockade der Muskulatur in Betracht. Tiefere Falten lassen sich auch mit Fillern wie Hyaluronsäure oder Calcium-Hydroxylapatit behandeln, die ein Auffüllen bewirken. Bei Faltennarben im oberen Gesichtsdrittel kann eine Kombination aus Botulinumtoxin und Filler-Unterspritzung sinnvoll sein: Die faltenbildende Mimik wird ruhiggestellt, gleichzeitig werden vorhandene Falten aufgepolstert. Feinere Falten lassen sich zudem mit Laser, chemischem Peeling, Microdermabrasion oder Microneedling angehen. Sehr ausgeprägte Falten erfordern in manchen Fällen einen operativen Eingriff in Form eines Faceliftings.'
+    },
+    {h: 'Der Behandlungsablauf', t:
+      'Die Injektionen erfolgen mit feinen Nadeln und nehmen rund 10 bis 20 Minuten in Anspruch. Da die Behandlung üblicherweise als gut erträglich empfunden wird, genügt in vielen Fällen das Auftragen einer betäubenden Creme im Behandlungsareal. Während der Injektion kann ein kurzes Spannungsgefühl auftreten, die Einstichstelle bleibt jedoch unauffällig. Die Wirkung beginnt nach etwa vier Tagen und ist nach zehn bis vierzehn Tagen vollständig ausgebildet. Nach vier bis sechs Monaten lässt der Effekt wieder nach; eine Auffrischung ist bei nachlassender Wirkung oder frühestens nach zwölf Wochen möglich. Im Anschluss an die Sitzung sind Sie in der Regel direkt wieder arbeits- und gesellschaftsfähig.'
+    }
+  ],
+  risks: [
+    ['Schwellungen, Rötungen & Schmerzen',
+     'Schwellungen, Rötungen und kleinere Blutergüsse zählen zu den typischen Nebenwirkungen. Wiederholtes Kühlen mit handelsüblichen Kühlkompressen lindert diese Beschwerden meist zuverlässig. In der Regel klingen sie innerhalb weniger Tage von selbst ab; gegen Schmerzen helfen gängige Schmerzmittel, zu denen wir Sie bei Bedarf gerne beraten. Bei ungewöhnlich starken oder lang anhaltenden Beschwerden sollten Sie sich umgehend bei Ihrer Ärztin melden.'],
+    ['Unwohlsein & Schleimhauttrockenheit',
+     'Ein leichtes Unwohlsein, Müdigkeit sowie Glieder- oder Kopfschmerzen können nach der Behandlung auftreten. Auch eine vorübergehende Trockenheit von Mund, Schleimhäuten oder Augen ist möglich. Diese Reaktionen verschwinden in aller Regel rasch von alleine.'],
+    ['Hautverletzung, -veränderung & Infektion',
+     'Durch die Nadeln können kleine Verletzungen entstehen, die meist von selbst abheilen. In seltenen Fällen kommt es zu einer Folgeinfektion des betroffenen Areals oder, im schlimmsten Fall, zu einem Absterben des Gewebes (Gewebenekrose). Dann kann eine medikamentöse (z.B. mit Antibiotika) oder operative Nachbehandlung nötig werden. Sehr selten entwickelt sich daraus eine Blutvergiftung (Sepsis), die intensivmedizinisch versorgt werden muss. Dauerhafte Hautveränderungen wie Knötchenbildung, Verhärtungen, Verfärbungen, Narben oder Gewebeschwund treten nur in Ausnahmefällen auf.'],
+    ['Beeinträchtigung von Funktion & Ästhetik',
+     'Wenn das Botulinumtoxin Muskelpartien erreicht, die nicht behandelt werden sollten, werden auch diese entspannt – es kann zu unerwünschten Lähmungen kommen, etwa zu einem hängenden Oberlid. Da die Wirkung jedoch nur zeitweise anhält, sind solche Effekte ebenfalls nicht dauerhaft. Individuelle Risiken werden im Vorfeld gemeinsam mit Ihnen besprochen.'],
+    ['Allergien, Überempfindlichkeit oder Unverträglichkeit',
+     'Der Kontakt mit dem Präparat kann vorübergehend zu Schwellungen, Juckreiz, Hautausschlag, Erbrechen oder ähnlichen Symptomen führen. Sehr selten kommt es zu einer schweren allergischen Reaktion (anaphylaktischer Schock) oder einem akuten Kreislaufversagen, was eine intensivmedizinische Versorgung erforderlich macht.'],
+    ['Herpesreaktivierung',
+     'Ein bestehender Herpes kann durch die Behandlung erneut aktiviert werden – es können Herpesbläschen im Bereich der Injektionsstelle erscheinen. In den meisten Fällen heilen diese binnen weniger Tage von selbst ab; gegebenenfalls werden sie medikamentös behandelt.'],
+    ['Nervenschädigungen',
+     'Im Zuge der Behandlung können Nerven beeinträchtigt werden, was zu länger anhaltender Taubheit oder Überempfindlichkeit im behandelten Areal führen kann. Diese Empfindungsstörungen sind in der Regel vorübergehend, in seltenen Fällen können jedoch dauerhafte Gefühlsstörungen oder eine sichtbar eingeschränkte Mimik zurückbleiben.'],
+    ['Gewebeschädigungen',
+     'Sollte das Präparat versehentlich in Muskeln oder Blutgefäße gelangen, sind je nach Behandlungsareal Muskelfunktionsstörungen oder eine verminderte Durchblutung mit Absterben einzelner Zellen möglich. In solchen Fällen kann ein operativer Eingriff im Anschluss notwendig werden.'],
+    ['Sehstörungen',
+     'Wird im Bereich rund um die Augen (periorbital) behandelt, können Sehstörungen, ein Schielen, eine gestörte Tränenproduktion oder ein erhöhter Augeninnendruck (Glaukom) auftreten. Gegebenenfalls ist eine zusätzliche Behandlung durch eine Augenärztin oder einen Augenarzt erforderlich.'],
+    ['Atemlähmung',
+     'In sehr seltenen Fällen kann es zu einer lebensbedrohlichen Atemlähmung kommen, wenn das Präparat versehentlich in ein Blutgefäß gelangt.']
+  ],
+  rules_before: [
+    ['Wichtige Dokumente', 'Bringen Sie zum Termin einen aktuellen Medikationsplan mit – auch über Medikamente, die nur gelegentlich eingenommen werden. Ebenso hilfreich sind alle relevanten Vorbefunde wie Arztbriefe, Untersuchungsergebnisse oder Röntgenbilder.'],
+    ['Medikamente', 'Setzen Sie laufende Medikamente keinesfalls eigenmächtig ab – das geschieht ausschließlich nach Rücksprache mit einer Ärztin. Über Mittel, die vor der Behandlung einzunehmen sind, werden Sie rechtzeitig informiert.'],
+    ['Sonne, Solarium und Sauna', 'In den Tagen vor dem Eingriff sollten Sie auf intensives Sonnenbaden, Solarium und Saunabesuche verzichten.'],
+    ['Alkohol und Rauchen', 'Verzichten Sie am Behandlungstag auf Alkohol und Nikotin. Beides kann die Wundheilung verzögern und das Risiko für Blutgerinnsel erhöhen.'],
+    ['Körperliche Schonung', 'Erscheinen Sie ausgeruht zum Termin. Die Haut im Behandlungsbereich sollte gesund und frei von Verletzungen sein.']
+  ],
+  rules_after: [
+    ['Alkohol und Rauchen', 'Verzichten Sie nach dem Eingriff für mindestens 24 Stunden auf Alkohol und Nikotin. Andernfalls kann das Behandlungsergebnis beeinträchtigt werden, da beides die Wundheilung verzögert.'],
+    ['Körperliche Aktivität & Massagen', 'Anstrengende körperliche Aktivität kann den Blutdruck steigen lassen und so Nachblutungen oder Wundheilungsstörungen begünstigen – wie lange Sie sich schonen sollten, teilt Ihnen Ihre Ärztin mit. Massagen sind in der Anfangszeit ebenfalls zu vermeiden, weil sich das Präparat sonst in benachbarte Muskelgruppen ausbreiten und dort unerwünschte Lähmungen verursachen kann.'],
+    ['Nachblutungen, Schmerzen & Schwellungen', 'Leichte Nachblutungen sind selten und lassen sich durch sanften Druck stillen. Mäßige Schmerzen können mit den üblichen Schmerzmitteln aus der Hausapotheke gelindert werden. Gegen Schwellungen helfen Kühlung von außen, Schonung sowie eine leicht erhöhte Kopflagerung in der Nacht. Bei ungewöhnlich starken Beschwerden sollten Sie Kontakt zu Ihrer Ärztin aufnehmen.'],
+    ['Hautpflege', 'In den ein bis zwei Wochen nach der Behandlung sollten Sie die Haut vor Hitze und UV-Strahlung schützen – meiden Sie also Sonne und Solarium. Make-up tragen Sie bitte erst auf, wenn die Einstichstellen vollständig abgeheilt sind.']
+  ]
+};
+
+function buildPDF(data){
+  const JsPDF = getJsPDF();
+  if(!JsPDF){ alert('PDF-Bibliothek noch nicht geladen. Bitte kurz warten und nochmal versuchen.'); return null; }
+  const doc = new JsPDF({unit:'mm', format:'a4', compress:true});
+  registerEleveFonts(doc);
+
+  // === Konstanten ===
+  const M = MARGIN;
+  const TOP = 30;          // Y-Start unter Header
+  const BOTTOM = 18;       // Y-Ende vor Footer
+  const CONTENT_W = PAGE_W - 2*M;
+
+  let y = TOP + 4;
+  let pageNum = 1;
+
+  // === Helpers ===
+  function setText(opts={}){
+    doc.setTextColor(opts.color || COL_INK);
+    doc.setFontSize(opts.size || 10);
+    try { doc.setFont(opts.font || 'helvetica', opts.style || 'normal'); } catch(e) { doc.setFont('helvetica','normal'); }
+  }
+
+  function drawText(str, x, yPos, opts={}){
+    setText(opts);
+    if(opts.align) doc.text(str, x, yPos, {align:opts.align});
+    else doc.text(str, x, yPos);
+  }
+
+  function drawHeader(){
+    // ÉLEVÉ-Bildmarke (Frau mit Lavendelzweig) – PNG mit Transparenz
+    // Höhe 18mm, Breite proportional (Original ~115x200 px, Verhältnis ~0.575)
+    const logoH = 18, logoW = logoH * 0.575;
+    try {
+      // logo removed
+    } catch(e) { /* falls Logo-Daten fehlen, weiter ohne Bild */ }
+
+    // Schriftzug rechts vom Logo
+    drawText('ÉLEVÉ', M + logoW + 3, 13, {size:17, color:COL_INK, font:'helvetica'});
+    drawText('ÄSTHETIK · HALLE (SAALE)', M + logoW + 3, 19, {size:6.5, color:COL_LIGHT});
+
+    drawText('Patientenaufklärung', PAGE_W - M, 13, {size:11, style:'italic', color:COL_INK, align:'right', font:'helvetica'});
+    drawText('Botulinumtoxin · Behandlungsdokumentation', PAGE_W - M, 19, {size:7, color:COL_GREY, align:'right'});
+
+    doc.setDrawColor(COL_LINE);
+    doc.setLineWidth(0.2);
+    doc.line(M, 26, PAGE_W - M, 26);
+  }
+
+  function drawFooter(){
+    doc.setDrawColor(COL_LINE);
+    doc.setLineWidth(0.2);
+    doc.line(M, PAGE_H - 14, PAGE_W - M, PAGE_H - 14);
+    drawText(
+      `ÉLEVÉ Ästhetik · Patientenaufklärung Botulinumtoxin · Seite ${pageNum}`,
+      PAGE_W/2, PAGE_H - 9,
+      {size:7, color:COL_LIGHT, align:'center'}
+    );
+  }
+
+  function newPage(){
+    drawFooter();
+    doc.addPage();
+    pageNum++;
+    drawHeader();
+    y = TOP + 4;
+  }
+
+  function ensureSpace(needed){
+    if(y + needed > PAGE_H - BOTTOM){
+      newPage();
+      return true;
+    }
+    return false;
+  }
+
+  function wrapText(str, x, maxWidth, opts={}){
+    setText(opts);
+    const lineHeight = (opts.size || 10) * 0.42 + 1.2;
+    const lines = doc.splitTextToSize(str, maxWidth);
+    for(const line of lines){
+      ensureSpace(lineHeight);
+      doc.text(line, x, y);
+      y += lineHeight;
+    }
+    return y;
+  }
+
+  function sectionTitle(numLabel, title){
+    ensureSpace(16);
+    drawText(numLabel, M, y, {size:7, color:COL_LIGHT});
+    y += 4;
+    drawText(title, M, y, {size:13, color:COL_ACCENT});
+    y += 3;
+    doc.setDrawColor(COL_LINE);
+    doc.setLineWidth(0.2);
+    doc.line(M, y, PAGE_W - M, y);
+    y += 5;
+  }
+
+  function checkbox(checked, x, yPos){
+    doc.setDrawColor(checked ? COL_ACCENT : COL_LIGHT);
+    doc.setLineWidth(0.3);
+    doc.rect(x, yPos - 2.8, 3.2, 3.2);
+    if(checked){
+      doc.setFillColor(COL_ACCENT);
+      doc.rect(x + 0.4, yPos - 2.4, 2.4, 2.4, 'F');
+    }
+  }
+
+  // === SEITE 1 ===
+  drawHeader();
+
+  drawText('Aufklärung & Einwilligung', M, y, {size:18, color:COL_INK});
+  y += 5;
+  drawText('BEHANDLUNG MIT BOTULINUMTOXIN', M, y, {size:7, color:COL_LIGHT});
+  y += 9;
+
+  // === 00 DATENSCHUTZ ===
+  if(data.con_datenschutz){
+    doc.setFillColor(212, 191, 214); // Flieder
+    doc.roundedRect(M, y, CONTENT_W, 6, 1, 1, 'F');
+    drawText('✓  Datenschutzhinweis gelesen und Einwilligung in Datenverarbeitung erteilt (Art. 9 Abs. 2 lit. h DSGVO)', M + 3, y + 4, {size:7.5, color:COL_INK});
+    y += 10;
+  }
+
+  // === 01 PATIENTIN ===
+  sectionTitle('01 · PATIENTIN', 'Persönliche Angaben');
+  const colW = (CONTENT_W - 6) / 2;
+  const xR = M + colW + 6;
+  let yA = y, yB = y;
+
+  drawText('VORNAME', M, yA, {size:7, color:COL_LIGHT}); drawText(data.p_vorname || '—', M, yA+4.5, {size:10}); yA += 11;
+  drawText('GEBURTSDATUM', M, yA, {size:7, color:COL_LIGHT}); drawText(formatDate(data.p_geb) || '—', M, yA+4.5, {size:10}); yA += 11;
+  drawText('TELEFON', M, yA, {size:7, color:COL_LIGHT}); drawText(data.p_tel || '—', M, yA+4.5, {size:10}); yA += 11;
+
+  drawText('NACHNAME', xR, yB, {size:7, color:COL_LIGHT}); drawText(data.p_nachname || '—', xR, yB+4.5, {size:10}); yB += 11;
+  drawText('E-MAIL', xR, yB, {size:7, color:COL_LIGHT}); drawText(data.p_email || '—', xR, yB+4.5, {size:10}); yB += 11;
+
+  y = Math.max(yA, yB);
+  drawText('ANSCHRIFT', M, y, {size:7, color:COL_LIGHT});
+  drawText(data.p_adresse || '—', M, y+4.5, {size:10});
+  y += 13;
+
+  // === 02 AUFKLÄRUNG (vollständig) ===
+  sectionTitle('02 · AUFKLÄRUNG', 'Vollständiger Aufklärungstext');
+
+  for(const block of NELLY_TEXT.intro){
+    ensureSpace(12);
+    drawText(block.h, M, y, {size:10, color:COL_INK, style:'bold'});
+    y += 4.5;
+    wrapText(block.t, M, CONTENT_W, {size:9, color:COL_GREY});
+    y += 3;
+  }
+
+  // === 03 BEHANDLUNGSPLAN ===
+  sectionTitle('03 · BEHANDLUNGSPLAN', 'Geplante Behandlungen');
+
+  // Definitionen pro Gruppe
+  const TREATMENT_GROUPS = [
+    {label: 'Oberes Gesicht', items: [
+      ['beh_stirn', 'Stirnfalten', 'Frontalis'],
+      ['beh_glabella', 'Zornesfalte', 'Glabella'],
+      ['beh_kraehen', 'Krähenfüße', 'Periorbital'],
+      ['beh_bunny', 'Bunny Lines', 'Nasenrücken'],
+      ['beh_browlift', 'Augenbrauenlifting', 'Brow Lift']
+    ]},
+    {label: 'Unteres Gesicht & Hals', items: [
+      ['beh_lipflip', 'Lip Flip', 'Oberlippe'],
+      ['beh_erdbeere', 'Erdbeerkinn', 'Mentalis'],
+      ['beh_gummysmile', 'Gummy Smile', 'Oberlippenheber'],
+      ['beh_platysma', 'Platysma', 'Nefertiti Lift']
+    ]},
+    {label: 'Therapeutisch', items: [
+      ['beh_bruxismus', 'Bruxismus', 'Kieferentspannung'],
+      ['beh_migraene', 'Migräne', 'Kopf/Nacken nach Schema'],
+      ['beh_hyperhidrose', 'Hyperhidrose', 'Achseln'],
+      ['beh_hartspann', 'Muskulärer Hartspann', 'Schulter/Nacken']
+    ]}
+  ];
+
+  let anyTreatment = false;
+  for(const grp of TREATMENT_GROUPS){
+    const selected = grp.items.filter(([key]) => data[key]);
+    if(selected.length === 0) continue;
+    anyTreatment = true;
+    ensureSpace(10);
+    drawText(grp.label.toUpperCase(), M, y, {size:7, color:COL_LIGHT}); y += 4;
+    const lines = selected.map(([_, label, sub]) => `${label} · ${sub}`);
+    wrapText(lines.join('   ·   '), M, CONTENT_W, {size:10});
+    y += 2;
+  }
+  if(!anyTreatment){
+    drawText('Keine Behandlung ausgewählt', M, y, {size:10, color:COL_GREY, style:'italic'});
+    y += 6;
+  }
+
+  if(data.beh_sonst_text){
+    y += 2;
+    drawText('SONSTIGE / ANMERKUNGEN', M, y, {size:7, color:COL_LIGHT}); y += 4;
+    wrapText(data.beh_sonst_text, M, CONTENT_W, {size:10});
+  }
+  y += 4;
+
+  // === 04 RISIKEN ===
+  ensureSpace(20);
+  sectionTitle('04 · RISIKEN', 'Mögliche Nebenwirkungen und Komplikationen');
+
+  for(const [h, t] of NELLY_TEXT.risks){
+    ensureSpace(10);
+    drawText('• ' + h, M, y, {size:9.5, color:COL_INK, style:'bold'});
+    y += 4;
+    wrapText(t, M + 3, CONTENT_W - 3, {size:9, color:COL_GREY});
+    y += 2.5;
+  }
+
+  // === 05 VERHALTENSREGELN ===
+  ensureSpace(24);
+  sectionTitle('05 · VERHALTENSREGELN', 'Vor und nach der Behandlung');
+
+  // Helper: gibt Label-bold + Body-Text als zusammenhängenden Absatz aus.
+  // Layout: erste Zeile beginnt mit fettem Label, restliche Zeilen umlaufen
+  // unter dem Label mit voller Content-Breite ab Einrückung.
+  function rule(label, text){
+    ensureSpace(8);
+    const labelStr = '• ' + label + ': ';
+
+    // 1) Label fett zeichnen
+    setText({size:9, color:COL_INK, style:'bold'});
+    const labelW = doc.getTextWidth(labelStr);
+    doc.text(labelStr, M, y);
+
+    // 2) Restlichen Text wrap'en. Erste Zeile: Breite = CONTENT_W - labelW.
+    //    Folgezeilen: volle CONTENT_W mit Einrückung M+3.
+    setText({size:9, color:COL_GREY});
+
+    // Wir lassen splitTextToSize zweimal laufen:
+    // Erst die volle Wortliste: probiere, was in die erste Zeile passt
+    const words = text.split(' ');
+    const firstLineMaxW = CONTENT_W - labelW - 1;
+    let firstLine = '';
+    let restWords = [...words];
+
+    while(restWords.length > 0){
+      const tryLine = firstLine ? firstLine + ' ' + restWords[0] : restWords[0];
+      if(doc.getTextWidth(tryLine) <= firstLineMaxW){
+        firstLine = tryLine;
+        restWords.shift();
+      } else {
+        break;
+      }
+    }
+
+    // Erste Zeile zeichnen
+    doc.text(firstLine, M + labelW, y);
+    y += 4;
+
+    // Falls noch Wörter übrig sind: in voller Breite ausgeben mit Einrückung
+    if(restWords.length > 0){
+      const remainingText = restWords.join(' ');
+      const indent = M + 3;
+      const indentMaxW = CONTENT_W - 3;
+      const restLines = doc.splitTextToSize(remainingText, indentMaxW);
+      for(const line of restLines){
+        ensureSpace(4);
+        doc.text(line, indent, y);
+        y += 4;
+      }
+    }
+    y += 1;
+  }
+
+  drawText('VOR DER BEHANDLUNG', M, y, {size:7, color:COL_LIGHT, style:'bold'}); y += 4;
+  for(const [h, t] of NELLY_TEXT.rules_before) rule(h, t);
+  y += 3;
+
+  drawText('NACH DER BEHANDLUNG', M, y, {size:7, color:COL_LIGHT, style:'bold'}); y += 4;
+  for(const [h, t] of NELLY_TEXT.rules_after) rule(h, t);
+  y += 5;
+
+  // === 06 AUFKLÄRUNGSGESPRÄCH ===
+  ensureSpace(35);
+  sectionTitle('06 · AUFKLÄRUNGSGESPRÄCH', 'Anmerkungen der Ärzt:in');
+
+  let y6a = y, y6b = y;
+  drawText('DAUER DES GESPRÄCHS', M, y6a, {size:7, color:COL_LIGHT});
+  drawText(data.gespraech_dauer || '—', M, y6a+4.5, {size:10});
+  y6a += 11;
+
+  drawText('PRÄPARAT & DOSIERUNG', xR, y6b, {size:7, color:COL_LIGHT});
+  drawText(data.praeparat || '—', xR, y6b+4.5, {size:10});
+  y6b += 11;
+
+  y = Math.max(y6a, y6b);
+
+  drawText('ÄRZTLICHE ANMERKUNGEN', M, y, {size:7, color:COL_LIGHT}); y += 4;
+  if(data.anmerkungen){
+    wrapText(data.anmerkungen, M, CONTENT_W, {size:10});
+  } else {
+    drawText('—', M, y, {size:10, color:COL_GREY}); y += 5;
+  }
+  y += 5;
+
+  // === 07 EINWILLIGUNG ===
+  ensureSpace(95);
+  sectionTitle('07 · EINWILLIGUNG', 'Erklärung & Unterschriften');
+
+  // Einwilligungstext
+  const consentText = 'Ich wurde ausführlich über den Ablauf der Behandlung, mögliche Alternativen, Nebenwirkungen und Komplikationen sowie die nach dem Eingriff zu beachtenden Verhaltensregeln aufgeklärt. Ich hatte Gelegenheit, Fragen zu stellen, und habe auf alle meine Fragen verständliche Antworten erhalten. Über die Erfolgsaussichten des Eingriffs, mögliche Folgebehandlungen sowie die Konsequenzen einer Ablehnung wurde ich ebenfalls aufgeklärt.';
+
+  setText({size:9, color:COL_GREY});
+  const consentLines = doc.splitTextToSize(consentText, CONTENT_W - 8);
+  const consentH = consentLines.length * 4 + 16;
+
+  doc.setDrawColor(COL_ACCENT);
+  doc.setFillColor(255, 251, 246);
+  doc.setLineWidth(0.3);
+  doc.roundedRect(M, y, CONTENT_W, consentH, 1, 1, 'FD');
+  y += 5;
+  for(const line of consentLines){
+    doc.text(line, M+4, y);
+    y += 4;
+  }
+  y += 3;
+
+  // Checkboxen mit gezeichneten Boxen
+  checkbox(!!data.con_einwilligung, M+4, y);
+  drawText('Ich willige gut informiert in den Eingriff ein.', M+10, y, {
+    size:9,
+    color: data.con_einwilligung ? COL_INK : '#B85450',
+    style: data.con_einwilligung ? 'bold' : 'normal'
+  });
+  y += 5;
+  checkbox(!!data.con_verhalten, M+4, y);
+  drawText('Verhaltensregeln verstanden.', M+10, y, {
+    size:9,
+    color: data.con_verhalten ? COL_INK : '#B85450',
+    style: data.con_verhalten ? 'bold' : 'normal'
+  });
+  y += 8;
+
+  // Unterschriften
+  ensureSpace(50);
+  const sigW = (CONTENT_W - 8) / 2;
+  const sigH = 28;
+  const xRsig = M + sigW + 8;
+
+  drawText('UNTERSCHRIFT PATIENTIN', M, y, {size:7, color:COL_LIGHT});
+  drawText('UNTERSCHRIFT ÄRZTIN', xRsig, y, {size:7, color:COL_LIGHT});
+  y += 3;
+
+  if(data._signature_patient){
+    doc.addImage(data._signature_patient, 'PNG', M, y, sigW, sigH);
+  }
+  if(data._signature_arzt){
+    doc.addImage(data._signature_arzt, 'PNG', xRsig, y, sigW, sigH);
+  }
+  y += sigH + 1;
+
+  doc.setDrawColor(COL_LINE);
+  doc.setLineWidth(0.3);
+  doc.line(M, y, M + sigW, y);
+  doc.line(xRsig, y, xRsig + sigW, y);
+  y += 4;
+
+  drawText(`${data.p_vorname || ''} ${data.p_nachname || ''}`.trim() || '—', M, y, {size:9, color:COL_INK});
+  drawText('Wiebke Wedler', xRsig, y, {size:9, color:COL_INK});
+  y += 4;
+
+  drawText(`${data.ort || ''} · ${data.datum_zeit || ''}`, M, y, {size:7, color:COL_LIGHT});
+  drawText(`${data.ort || ''} · ${data.datum_zeit || ''}`, xRsig, y, {size:7, color:COL_LIGHT});
+
+  // === 08b INFORMATIONSBLATT (wenn bestätigt) ===
+  if(data.infosheet_confirmed) {
+    drawFooter();
+    doc.addPage();
+    pageNum++;
+    drawHeader();
+    y = TOP + 4;
+
+    drawText('Informationsblatt', M, y, {size:18, color:COL_INK, font:'helvetica'});
+    y += 5;
+    drawText('NACHSORGE & HINWEISE ZUR BOTULINUM-BEHANDLUNG', M, y, {size:7, color:COL_LIGHT});
+    y += 10;
+
+    // Vor der Behandlung
+    doc.setFillColor(212, 191, 214); // Flieder #D4BFD6
+    doc.roundedRect(M, y, W, 7, 1, 1, 'F');
+    drawText('VOR DER BEHANDLUNG', M + 3, y + 4.5, {size:8, color:COL_INK});
+    y += 10;
+
+    const vorItems = [
+      ['Hautpflege', '2–3 Tage vorher keine reizenden Pflegeprodukte. Leichte, gut verträgliche Pflege und ausreichend trinken.'],
+      ['Make-up', 'Am Behandlungstag möglichst ungeschminkt erscheinen oder eigene Abschminkmittel mitbringen.'],
+      ['Erste Behandlung', 'Bitte vorab mitteilen, wenn es die erste Botulinum-Behandlung ist.'],
+    ];
+    for(const [label, text] of vorItems) {
+      drawText('· ' + label + ':', M + 2, y, {size:8.5, color:COL_INK});
+      const lines = doc.splitTextToSize(text, W - 22);
+      for(const ln of lines) {
+        drawText(ln, M + 22, y, {size:8.5, color:COL_GREY});
+        y += 4;
+      }
+      y += 1;
+    }
+    y += 3;
+
+    // Nach der Behandlung
+    doc.setFillColor(212, 191, 214); // Flieder #D4BFD6
+    doc.roundedRect(M, y, W, 7, 1, 1, 'F');
+    drawText('NACH DER BEHANDLUNG', M + 3, y + 4.5, {size:8, color:COL_INK});
+    y += 10;
+
+    const nachItems = [
+      ['Direkt danach', 'Quaddeln an den Einstichstellen verschwinden meist in 20 Min. Stellen nicht massieren. 12 h kein Make-up/Puder.'],
+      ['Zu vermeiden (24 h)', 'Sport, Saunagänge und intensive Gesichtsbehandlungen – können unerwünschte Verteilung begünstigen.'],
+      ['Empfindungen', 'Leichtes Druck- oder Fremdheitsgefühl ist normal und vergeht innerhalb weniger Tage.'],
+      ['Wirkungseintritt', 'Erste Effekte nach 3–5 Tagen, volles Ergebnis nach 10–14 Tagen.'],
+      ['Hautpflege', 'Sonnenschutz (LSF 50) empfohlen. Normale Pflege nach Abheilen der Einstichstellen möglich.'],
+    ];
+    for(const [label, text] of nachItems) {
+      drawText('· ' + label + ':', M + 2, y, {size:8.5, color:COL_INK});
+      const lines = doc.splitTextToSize(text, W - 22);
+      for(const ln of lines) {
+        drawText(ln, M + 22, y, {size:8.5, color:COL_GREY});
+        y += 4;
+      }
+      y += 1;
+    }
+    y += 6;
+
+    // Bestätigung
+    drawLine(M, y, M + W, y, 0.3);
+    y += 5;
+    drawText('BESTÄTIGUNG PATIENT:IN', M, y, {size:7, color:COL_LIGHT});
+    y += 5;
+    drawText('Das Informationsblatt wurde gelesen und die Nachsorgehinweise sind bekannt.', M, y, {size:8.5, color:COL_WARM});
+    y += 6;
+
+    const infoPat = data._signature_patient;
+    if(infoPat && infoPat.startsWith('data:image')) {
+      try { doc.addImage(infoPat, 'PNG', M, y, 42, 16); } catch(e){}
+    }
+    drawLine(M, y + 18, M + 60, y + 18, 0.3);
+    drawText(`${data.p_vorname || ''} ${data.p_nachname || ''}`.trim() || '—', M, y + 22, {size:8, color:COL_INK});
+    drawText(`${data.ort || ''} · ${data.datum_zeit || ''}`, M, y + 26, {size:7, color:COL_LIGHT});
+  }
+
+  // === 09 HONORARVEREINBARUNG (nur wenn Betrag angegeben) — EPHIA-Stil ===
+  const honorarBetrag = (data.honorar_betrag || '').trim();
+  if(honorarBetrag){
+    // Auf neuer Seite beginnen — saubere Trennung von Aufklärung und Honorar
+    drawFooter();
+    doc.addPage();
+    pageNum++;
+    drawHeader();
+    y = TOP + 4;
+
+    // Titel
+    drawText('Honorarvereinbarung', M, y, {size:18, color:COL_INK, font:'helvetica'});
+    y += 5;
+    drawText('GEMÄSS §2 ABS. 1 GOÄ', M, y, {size:7, color:COL_LIGHT});
+    y += 9;
+
+    sectionTitle('08 · HONORARVEREINBARUNG', 'Vergütung & Bestätigung');
+
+    // Vertragsparteien — kompakt 2-spaltig
+    const colWHon = (CONTENT_W - 6) / 2;
+    const xRHon = M + colWHon + 6;
+    let yLeft = y, yRight = y;
+
+    drawText('ZWISCHEN', M, yLeft, {size:7, color:COL_LIGHT}); yLeft += 4;
+    const patName = `${data.p_vorname || ''} ${data.p_nachname || ''}`.trim() || '—';
+    drawText(patName, M, yLeft, {size:10, color:COL_INK}); yLeft += 4;
+    drawText(`geb. ${formatDate(data.p_geb) || '—'}`, M, yLeft, {size:9, color:COL_GREY}); yLeft += 4;
+    if(data.p_adresse){
+      drawText(data.p_adresse, M, yLeft, {size:9, color:COL_GREY}); yLeft += 4;
+    }
+    drawText('— nachfolgend „Patient:in" —', M, yLeft, {size:8.5, color:COL_GREY, style:'italic'}); yLeft += 4;
+
+    drawText('UND', xRHon, yRight, {size:7, color:COL_LIGHT}); yRight += 4;
+    drawText('Wiebke Wedler', xRHon, yRight, {size:10, color:COL_INK}); yRight += 4;
+    drawText('Ärzt:in · ÉLEVÉ Ästhetik', xRHon, yRight, {size:9, color:COL_GREY}); yRight += 4;
+    drawText('Halle (Saale)', xRHon, yRight, {size:9, color:COL_GREY}); yRight += 4;
+    drawText('— nachfolgend „Behandlerin" —', xRHon, yRight, {size:8.5, color:COL_GREY, style:'italic'}); yRight += 4;
+
+    y = Math.max(yLeft, yRight) + 5;
+
+    // Vertragsgegenstand: automatisch aus Sektion 03 übernommen
+    drawText('VERTRAGSGEGENSTAND', M, y, {size:7, color:COL_LIGHT}); y += 4;
+
+    // Behandlungen aus Sektion 03 sammeln
+    const allTreatments = [
+      ['beh_stirn', 'Stirnfalten'],
+      ['beh_glabella', 'Zornesfalte'],
+      ['beh_kraehen', 'Krähenfüße'],
+      ['beh_bunny', 'Bunny Lines'],
+      ['beh_browlift', 'Augenbrauenlifting'],
+      ['beh_lipflip', 'Lip Flip'],
+      ['beh_erdbeere', 'Erdbeerkinn'],
+      ['beh_gummysmile', 'Gummy Smile'],
+      ['beh_platysma', 'Platysma'],
+      ['beh_bruxismus', 'Bruxismus'],
+      ['beh_migraene', 'Migräne'],
+      ['beh_hyperhidrose', 'Hyperhidrose'],
+      ['beh_hartspann', 'Muskulärer Hartspann']
+    ];
+    const selectedTreatments = allTreatments.filter(([k]) => data[k]).map(([_,l]) => l);
+    const vertragText = selectedTreatments.length > 0
+      ? 'Behandlung mit Botulinumtoxin im Bereich: ' + selectedTreatments.join(' · ')
+      : 'Behandlung mit Botulinumtoxin (siehe Behandlungsplan in Sektion 03)';
+    wrapText(vertragText, M, CONTENT_W, {size:9.5, color:COL_INK});
+    if(data.beh_sonst_text){
+      wrapText('Anmerkungen: ' + data.beh_sonst_text, M, CONTENT_W, {size:9, color:COL_GREY, style:'italic'});
+    }
+
+    // Präparat & Dosierung
+    const praeparatInfo = (data.praeparat || '').trim() || ((data.praeparat_name || 'Bocouture').trim() + (data.honorar_ie ? ' · ' + data.honorar_ie + ' IE' : ''));
+    if(praeparatInfo){
+      wrapText('Präparat & Dosierung: ' + praeparatInfo, M, CONTENT_W, {size:9, color:COL_GREY, style:'italic'});
+    }
+    y += 6;
+
+    // === VEREINBARTES HONORAR — nur Gesamtbetrag ===
+    const gesamtFloat = parseFloat(honorarBetrag.replace(/\./g,'').replace(',','.').replace(/[^0-9.]/g,'')) || 0;
+    const verrechnungDatum = (data.honorar_verrechnung_datum || '').trim();
+    const hatVerrechnung = !!verrechnungDatum;
+
+    doc.setFillColor(245, 240, 232); // Champagner
+    doc.roundedRect(M, y, CONTENT_W, hatVerrechnung ? 26 : 20, 2, 2, 'F');
+    y += 5;
+    drawText('VEREINBARTES HONORAR GEMÄSS §2 ABS. 1 GOÄ', M + 6, y, {size:7, color:COL_LIGHT});
+    y += 5;
+    drawText(gesamtFloat.toFixed(2).replace('.', ',') + ' €', M + 6, y, {size:18, color:COL_ACCENT, style:'bold'});
+    drawText('inkl. Sachkosten · zzgl. ges. MwSt. entfällt (§19 UStG)', PAGE_W - M - 6, y, {size:8, color:COL_GREY, align:'right'});
+    y += 6;
+    if(hatVerrechnung){
+      drawText(`Abzgl. Verrechnung Beratungsgespräch vom ${verrechnungDatum}: – 35,00 €`, M + 6, y, {size:8.5, color:COL_GREY, style:'italic'});
+      y += 5;
+    }
+    y += 3;
+
+    // Hinweis §2 Abs. 2 GOÄ
+    setText({size:8.5, color:COL_GREY, style:'italic'});
+    const hinweisLines = doc.splitTextToSize(
+      'Hinweis gemäß §2 Abs. 2 Satz 2 GOÄ: Es wird ausdrücklich darauf hingewiesen, dass eine ' +
+      'Erstattung der vereinbarten Vergütung durch Erstattungsstellen möglicherweise nicht in ' +
+      'vollem Umfang gewährleistet ist.',
+      CONTENT_W
+    );
+    for(const line of hinweisLines){ doc.text(line, M, y); y += 3.5; }
+    y += 5;
+
+    // === Bestätigungs-Block: 3 Checkboxen ===
+    const checkConsent = (label, text) => {
+      ensureSpace(12);
+      checkbox(true, M + 4, y);
+      setText({size:9, color:COL_INK, style:'bold'});
+      doc.text(label, M + 11, y);
+      y += 4;
+      setText({size:8.5, color:COL_GREY});
+      const lines = doc.splitTextToSize(text, CONTENT_W - 11);
+      for(const line of lines){
+        doc.text(line, M + 11, y);
+        y += 3.5;
+      }
+      y += 3;
+    };
+
+    checkConsent(
+      'Einverständnis mit dem Honorar',
+      'Die Patient:in erklärt sich mit dem oben aufgestellten Honorar einverstanden und schließt diese ' +
+      'Honorarvereinbarung gemäß §2 Abs. 1 GOÄ vor Beginn der Behandlung ab.'
+    );
+
+    checkConsent(
+      'Verzicht auf Widerrufsrecht',
+      'Bei Verträgen, die außerhalb von Geschäftsräumen geschlossen werden, besteht ein gesetzliches ' +
+      'Widerrufsrecht von 14 Tagen. Da die Behandlung auf ausdrücklichen Wunsch der Patient:in unverzüglich ' +
+      'beginnen soll, verzichtet die Patient:in hiermit ausdrücklich auf dieses Widerrufsrecht.'
+    );
+
+    checkConsent(
+      'Zahlung sofort fällig',
+      'Das vereinbarte Honorar ist unmittelbar nach der Behandlung in bar oder per Karte (girocard / ' +
+      'Kreditkarte) zu entrichten.'
+    );
+
+    y += 3;
+
+    // Unterschriften
+    ensureSpace(40);
+    const sigW2 = (CONTENT_W - 8) / 2;
+    const sigH2 = 24;
+    const xRsig2 = M + sigW2 + 8;
+
+    drawText('UNTERSCHRIFT PATIENT:IN', M, y, {size:7, color:COL_LIGHT});
+    drawText('UNTERSCHRIFT ÄRZT:IN', xRsig2, y, {size:7, color:COL_LIGHT});
+    y += 3;
+
+    if(data._signature_honorar){
+      doc.addImage(data._signature_honorar, 'PNG', M, y, sigW2, sigH2);
+    }
+    if(data._signature_honorar_arzt){
+      doc.addImage(data._signature_honorar_arzt, 'PNG', xRsig2, y, sigW2, sigH2);
+    }
+    y += sigH2 + 1;
+
+    doc.setDrawColor(COL_LINE);
+    doc.setLineWidth(0.3);
+    doc.line(M, y, M + sigW2, y);
+    doc.line(xRsig2, y, xRsig2 + sigW2, y);
+    y += 4;
+
+    drawText(patName, M, y, {size:9, color:COL_INK});
+    drawText('Wiebke Wedler', xRsig2, y, {size:9, color:COL_INK});
+    y += 4;
+    drawText(`${data.ort || ''} · ${data.datum_zeit || ''}`, M, y, {size:7, color:COL_LIGHT});
+    drawText(`${data.ort || ''} · ${data.datum_zeit || ''}`, xRsig2, y, {size:7, color:COL_LIGHT});
+  }
+
+  // Footer auf letzter Seite zeichnen
+  drawFooter();
+
+  // Gesamtseiten-Anzeige nachträglich aktualisieren
+  const totalPages = doc.internal.getNumberOfPages();
+  for(let i=1; i<=totalPages; i++){
+    doc.setPage(i);
+    // Footer-Bereich überschreiben mit Gesamtseiten-Info
+    doc.setFillColor(255, 255, 255);
+    doc.rect(M, PAGE_H - 13, PAGE_W - 2*M, 6, 'F');
+    drawText(
+      `ÉLEVÉ Ästhetik · Patientenaufklärung Botulinumtoxin · Seite ${i} von ${totalPages}`,
+      PAGE_W/2, PAGE_H - 9,
+      {size:7, color:COL_LIGHT, align:'center'}
+    );
+  }
+
+  return doc;
+}
+
+function formatDate(iso){
+  if(!iso) return '';
+  const [y,m,d] = iso.split('-');
+  return `${d}.${m}.${y}`;
+}
+
+function buildFilename(data){
+  const safe = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]/g,'_');
+  const datum = new Date().toISOString().slice(0,10);
+  return `Aufklaerung_Botulinum_${safe(data.p_nachname)}_${safe(data.p_vorname)}_${datum}.pdf`;
+}
+
+/* ============================================================
+   Behandlungs-Presets — IE & Preis pro Behandlung
+   ============================================================ */
+
+const TREATMENT_PRESETS = {
+  beh_stirn:        { ie:15,  preis:180 },
+  beh_glabella:     { ie:20,  preis:180 },
+  beh_kraehen:      { ie:24,  preis:180 },
+  beh_bunny:        { ie:8,   preis:120 },
+  beh_browlift:     { ie:8,   preis:120 },
+  beh_lipflip:      { ie:5,   preis:120 },
+  beh_erdbeere:     { ie:8,   preis:120 },
+  beh_gummysmile:   { ie:6,   preis:120 },
+  beh_platysma:     { ie:30,  preis:250 },
+  beh_bruxismus:    { ie:50,  preis:300 },
+  beh_migraene:     { ie:75,  preis:350 },
+  beh_hyperhidrose: { ie:150, preis:500 },
+  beh_hartspann:    { ie:60,  preis:250 }
+};
+
+// Bei jedem Behandlungs-Klick: Summe der Presets in Sektion 08 vorschlagen
+// Logik: Wir merken uns ob die Felder vom User manuell editiert wurden;
+// wenn nicht, überschreiben wir die mit der aktuellen Summe
+const TREATMENT_KEYS = Object.keys(TREATMENT_PRESETS);
+let userEditedHonorar = false;
+let userEditedIE = false;
+let userEditedGoae = false;
+
+function aggregateTreatmentPresets(){
+  const ieField = document.querySelector('[data-key="honorar_ie"]');
+  const betragField = document.querySelector('[data-key="honorar_betrag"]');
+  const goae267 = document.querySelector('[data-key="honorar_goae_267"]');
+  const goae268 = document.querySelector('[data-key="honorar_goae_268"]');
+
+  // Summe: alle ausgewählten Behandlungen aufaddieren
+  let totalIE = 0, totalPreis = 0, count = 0;
+  for(const k of TREATMENT_KEYS){
+    const cb = document.querySelector(`[data-key="${k}"]`);
+    if(cb && cb.checked){
+      totalIE += TREATMENT_PRESETS[k].ie;
+      totalPreis += TREATMENT_PRESETS[k].preis;
+      count++;
+    }
+  }
+
+  // Wenn keine Behandlung mehr ausgewählt: auto-gefüllte Felder leeren (sofern nicht vom User editiert)
+  if(count === 0){
+    if(!userEditedIE && ieField) ieField.value = '';
+    if(!userEditedHonorar && betragField) betragField.value = '';
+    updateLivePreview();
+    return;
+  }
+
+  // Felder aktualisieren — aber nur wenn der User sie nicht selbst editiert hat
+  if(ieField && !userEditedIE){
+    ieField.value = String(totalIE);
+  }
+  if(betragField && !userEditedHonorar){
+    betragField.value = totalPreis.toFixed(2).replace('.', ',');
+  }
+
+  // GOÄ-Ziffer automatisch wählen falls noch nicht vom User selbst gewählt
+  if(goae267 && goae268 && !userEditedGoae){
+    if(count >= 2){
+      goae268.checked = true;
+      goae267.checked = false;
+    } else {
+      goae267.checked = true;
+      goae268.checked = false;
+    }
+  }
+
+  updateLivePreview();
+}
+
+// Listener auf alle Behandlungs-Checkboxen
+for(const k of TREATMENT_KEYS){
+  const cb = document.querySelector(`[data-key="${k}"]`);
+  if(cb) cb.addEventListener('change', aggregateTreatmentPresets);
+}
+
+// User-Edit-Flags setzen wenn User die Felder selbst anfasst
+const ieFld = document.querySelector('[data-key="honorar_ie"]');
+const betragFld = document.querySelector('[data-key="honorar_betrag"]');
+if(ieFld) ieFld.addEventListener('input', () => { userEditedIE = true; });
+if(betragFld) betragFld.addEventListener('input', () => { userEditedHonorar = true; });
+['honorar_goae_267','honorar_goae_268'].forEach(k => {
+  const el = document.querySelector(`[data-key="${k}"]`);
+  if(el) el.addEventListener('change', () => { userEditedGoae = true; });
+});
+
+ /* ============================================================
+    Sachkosten-Modus: Pro IE oder Pro Packung
+    ============================================================ */
+ 
+ function getSachkostenModus(){
+   const flascheRadio = document.querySelector('[data-key="honorar_modus_flasche"]');
+   return (flascheRadio && flascheRadio.checked) ? 'flasche' : 'ie';
+ }
+ 
+ function getPraeparatConfig(){
+   const name     = (document.querySelector('[data-key="praeparat_name"]')?.value || 'Bocouture').trim();
+   const ieProPkg = parseFloat((document.querySelector('[data-key="praeparat_ie_packung"]')?.value || '50').replace(',','.')) || 50;
+   const vkProPkg = parseFloat((document.querySelector('[data-key="praeparat_vk"]')?.value || '158,16').replace(',','.')) || 158.16;
+   return { name, ieProPkg, vkProPkg };
+ }
+ 
+ function updateModusLabel(){
+   const cfg = getPraeparatConfig();
+   const vkProIe = Math.round((cfg.vkProPkg / cfg.ieProPkg) * 100) / 100;
+   const subIe = document.getElementById('opt_sub_ie');
+   const subFl = document.getElementById('opt_sub_fl');
+   if(subIe) subIe.textContent = `· ${vkProIe.toFixed(2).replace('.',',')} €/IE (automatisch)`;
+   if(subFl) subFl.textContent = `· ${cfg.vkProPkg.toFixed(2).replace('.',',')} €/Pkg. (${cfg.ieProPkg} IE)`;
+   updateLivePreview();
+ }
+ 
+ const modusIE = document.querySelector('[data-key="honorar_modus_ie"]');
+ const modusFlasche = document.querySelector('[data-key="honorar_modus_flasche"]');
+ if(modusIE) modusIE.addEventListener('change', updateModusLabel);
+ if(modusFlasche) modusFlasche.addEventListener('change', updateModusLabel);
+ ['praeparat_name','praeparat_ie_packung','praeparat_ek','praeparat_vk'].forEach(key => {
+   const el = document.querySelector(`[data-key="${key}"]`);
+   if(el) el.addEventListener('input', updateModusLabel);
+ });
+ setTimeout(updateModusLabel, 150);
+
+ /* ============================================================
+   Live-Vorschau der GOÄ-Aufstellung in Sektion 08
+   ============================================================ */
+
+ function calcSachkosten(ieMenge, _unused, modus){
+   const cfg = getPraeparatConfig();
+   if(modus === 'flasche'){
+     const packungenAnzahl = Math.max(1, Math.ceil(ieMenge / cfg.ieProPkg));
+     const restIE = packungenAnzahl * cfg.ieProPkg - ieMenge;
+     return {
+       label: `${cfg.name} ${packungenAnzahl} Pkg. à ${cfg.ieProPkg} IE (verbraucht ${ieMenge} IE)`,
+       betrag: Math.round(cfg.vkProPkg * packungenAnzahl * 100) / 100,
+       faktorLabel: `${cfg.vkProPkg.toFixed(2).replace('.', ',')} €/Pkg.`,
+       flaschenInfo: restIE > 0 ? `${restIE} IE Rest` : 'komplett aufgebraucht',
+       flaschenAnzahl: packungenAnzahl,
+       restIE: restIE
+     };
+   } else {
+     const vkProIe = Math.round((cfg.vkProPkg / cfg.ieProPkg) * 100) / 100;
+     return {
+       label: `${cfg.name} ${ieMenge} IE (Sachkosten)`,
+       betrag: Math.round(vkProIe * ieMenge * 100) / 100,
+       faktorLabel: `${vkProIe.toFixed(2).replace('.', ',')} €/IE`,
+       flaschenInfo: null
+     };
+   }
+ }
+
+function updateLivePreview(){
+  const preview = document.getElementById('honorar_preview');
+  const content = document.getElementById('honorar_preview_content');
+  if(!preview || !content) return;
+
+  const betragRaw = (document.querySelector('[data-key="honorar_betrag"]')?.value || '').trim();
+  if(!betragRaw){
+    preview.style.display = 'none';
+    return;
+  }
+
+  const ieRaw = (document.querySelector('[data-key="honorar_ie"]')?.value || '0').trim();
+  // preisRaw removed — price comes from getPraeparatConfig()
+  const verrechnungDatum = (document.querySelector('[data-key="honorar_verrechnung_datum"]')?.value || '').trim();
+  const goae268 = document.querySelector('[data-key="honorar_goae_268"]')?.checked;
+  const modus = getSachkostenModus();
+
+  const gesamtFloat = parseFloat(betragRaw.replace(',', '.').replace(/[^0-9.]/g, '')) || 0;
+  const ieMenge = parseFloat(ieRaw.replace(',', '.')) || 0;
+  const preisCustom = 0; // deprecated — using getPraeparatConfig() now
+
+  const VERRECHNUNG = 35.00;
+  const hatVerrechnung = !!verrechnungDatum;
+  const honorarVorVerrechnung = hatVerrechnung ? gesamtFloat + VERRECHNUNG : gesamtFloat;
+
+  const GOAE_1 = 10.75, GOAE_5 = 10.75, EINWEG_KUEHLPACK = 2.00;
+  const sk = calcSachkosten(ieMenge, 0, modus);
+  const honorarGOAE = honorarVorVerrechnung - GOAE_1 - GOAE_5 - sk.betrag - EINWEG_KUEHLPACK;
+
+  const goaeZiffer = goae268 ? '268' : '267';
+  const goaeBezeichnung = goae268
+    ? 'Infiltrationsbehandlung mehrerer Körperregionen'
+    : 'Infiltrationsbehandlung einer Körperregion';
+
+  const fmt = n => n.toFixed(2).replace('.', ',') + ' €';
+  const warn = honorarGOAE < 0;
+
+  let html = '<table style="width:100%; border-collapse:collapse; font-family:\'Jost\',sans-serif; font-size:13px;">';
+  html += '<thead><tr style="border-bottom:1px solid var(--line);">';
+  html += '<th style="text-align:left; padding:6px 4px; font-weight:500; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--warmgrau-light);">GOÄ</th>';
+  html += '<th style="text-align:left; padding:6px 4px; font-weight:500; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--warmgrau-light);">Leistung</th>';
+  html += '<th style="text-align:left; padding:6px 4px; font-weight:500; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--warmgrau-light);">Faktor</th>';
+  html += '<th style="text-align:right; padding:6px 4px; font-weight:500; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--warmgrau-light);">Betrag</th>';
+  html += '</tr></thead><tbody>';
+  html += `<tr><td style="padding:6px 4px;">1</td><td style="padding:6px 4px;">Beratung</td><td style="padding:6px 4px;">2,3</td><td style="padding:6px 4px; text-align:right; font-variant-numeric:tabular-nums;">${fmt(GOAE_1)}</td></tr>`;
+  html += `<tr><td style="padding:6px 4px;">5</td><td style="padding:6px 4px;">Untersuchung</td><td style="padding:6px 4px;">2,3</td><td style="padding:6px 4px; text-align:right; font-variant-numeric:tabular-nums;">${fmt(GOAE_5)}</td></tr>`;
+  html += `<tr style="font-weight:500;"><td style="padding:6px 4px;">${goaeZiffer}</td><td style="padding:6px 4px;">${goaeBezeichnung}</td><td style="padding:6px 4px; color:var(--accent);">§2 GOÄ</td><td style="padding:6px 4px; text-align:right; font-variant-numeric:tabular-nums; ${warn?'color:#c0392b;':''}">${fmt(honorarGOAE)}</td></tr>`;
+  html += `<tr style="background:var(--bg);"><td style="padding:6px 4px;">—</td><td style="padding:6px 4px;">${sk.label}</td><td style="padding:6px 4px; font-size:11px; color:var(--warmgrau-light);">${sk.faktorLabel}</td><td style="padding:6px 4px; text-align:right; font-variant-numeric:tabular-nums;">${fmt(sk.betrag)}</td></tr>`;
+  html += `<tr style="background:var(--bg);"><td style="padding:6px 4px;">—</td><td style="padding:6px 4px;">Einweg-Kühlpack</td><td style="padding:6px 4px;">—</td><td style="padding:6px 4px; text-align:right; font-variant-numeric:tabular-nums;">${fmt(EINWEG_KUEHLPACK)}</td></tr>`;
+  if(hatVerrechnung){
+    html += `<tr style="color:var(--accent); font-style:italic;"><td style="padding:6px 4px;">—</td><td style="padding:6px 4px;">Verrechnung Beratungsgespräch vom ${verrechnungDatum}</td><td style="padding:6px 4px;">—</td><td style="padding:6px 4px; text-align:right; font-variant-numeric:tabular-nums; font-weight:500;">- ${fmt(VERRECHNUNG).replace(' €','')} €</td></tr>`;
+  }
+  html += '<tr style="border-top:2px solid var(--accent);"><td></td>';
+  html += `<td style="padding:10px 4px; font-weight:600; font-family:'Cormorant Garamond',serif; font-size:14px;">Gesamtbetrag</td><td></td>`;
+  // Tatsächlicher Endbetrag = Summe aller Posten (mit Verrechnung)
+  const tatsaechlicherEndbetrag = GOAE_1 + GOAE_5 + honorarGOAE + sk.betrag + EINWEG_KUEHLPACK - (hatVerrechnung ? VERRECHNUNG : 0);
+  html += `<td style="padding:10px 4px; text-align:right; font-variant-numeric:tabular-nums; font-weight:600; font-family:'Cormorant Garamond',serif; font-size:14px; color:var(--accent);">${fmt(tatsaechlicherEndbetrag)}</td></tr>`;
+  html += '</tbody></table>';
+
+  if(sk.flaschenInfo){
+    html += `<div style="margin-top:10px; padding:8px 12px; background:var(--rose-light, #F5E8E5); border-radius:4px; font-size:12px; color:var(--warmgrau);">📦 <strong>${sk.flaschenAnzahl} Flasche${sk.flaschenAnzahl>1?'n':''}</strong> à 50 IE benötigt — ${sk.flaschenInfo}</div>`;
+  }
+  if(warn){
+    html += '<div style="margin-top:10px; padding:8px 12px; background:#FBE8EC; border:1px solid #E8B4BC; border-radius:4px; font-size:12px; color:#8B2434;">⚠️ Der GOÄ-Honorarposten ist negativ. Erhöhe das Gesamthonorar oder reduziere die IE-Menge / den Sachkosten-Preis.</div>';
+  }
+  if(hatVerrechnung){
+    html += `<div style="margin-top:10px; padding:8px 12px; background:#F0EBF4; border-left:3px solid var(--accent); border-radius:0 4px 4px 0; font-size:12px; color:var(--warmgrau);">ℹ️ Der eingegebene Gesamtbetrag (${fmt(gesamtFloat)}) ist der finale Betrag, den die Patient:in zahlt — die Verrechnung von ${fmt(VERRECHNUNG)} ist bereits berücksichtigt. Der GOÄ-Honorarposten (Zeile 268) wird intern um ${fmt(VERRECHNUNG)} erhöht, damit die Tabelle aufgeht.</div>`;
+  }
+  html += '<div style="margin-top:8px; font-size:11px; color:var(--warmgrau-light); font-style:italic;">Kein Ausweis von Umsatzsteuer gem. §19 UStG (Kleinunternehmerregelung)</div>';
+
+  content.innerHTML = html;
+  preview.style.display = 'block';
+}
+
+// Live-Update — robuste Version mit Event-Listenern + Polling-Fallback
+function attachPreviewListeners(){
+  const keys = ['honorar_betrag', 'honorar_ie', 'honorar_verrechnung_datum',
+                 'praeparat_name', 'praeparat_ie_packung', 'praeparat_vk'];
+  keys.forEach(key => {
+    const el = document.querySelector(`[data-key="${key}"]`);
+    if(el){
+      el.addEventListener('input', updateLivePreview);
+      el.addEventListener('change', updateLivePreview);
+    }
+  });
+  ['honorar_goae_267', 'honorar_goae_268', 'honorar_modus_ie', 'honorar_modus_flasche'].forEach(key => {
+    const el = document.querySelector(`[data-key="${key}"]`);
+    if(el) el.addEventListener('change', updateLivePreview);
+  });
+}
+attachPreviewListeners();
+
+// PDF öffnen — iframe-kompatibel (kein direkter Download)
+function openPDF(doc, filename) {
+  try {
+    // Methode 1: neuer Tab mit Data-URL (funktioniert in Wix-iframes)
+    const dataUri = doc.output('datauristring');
+    const win = window.open('', '_blank');
+    if(win) {
+      win.document.write(`<!DOCTYPE html>
+        <html><head><title>${filename}</title>
+        <style>body{margin:0;background:#555;}
+        iframe{width:100vw;height:100vh;border:none;}
+        .dl{position:fixed;top:12px;right:12px;background:#8E6F8B;color:#fff;
+            padding:10px 18px;border-radius:6px;text-decoration:none;
+            font-family:sans-serif;font-size:14px;z-index:9999;}
+        </style></head>
+        <body>
+        <a class="dl" href="${dataUri}" download="${filename}">⬇ PDF speichern</a>
+        <iframe src="${dataUri}"></iframe>
+        </body></html>`);
+      win.document.close();
+      return true;
+    }
+  } catch(e) {}
+  try {
+    // Methode 2: Blob + Object URL
+    const blob = doc.output('blob');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.target = '_blank';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+    return true;
+  } catch(e) {}
+  // Methode 3: direktes save als letzter Fallback
+  doc.save(filename);
+  return true;
+}
+// Preis-Label initial setzen
+updateModusLabel();
+
+/* ============================================================
+   Aktionen
+   ============================================================ */
+
+$('#btn-preview').addEventListener('click', () => {
+  const data = collectData();
+  const errors = validate(data, false);
+  if(errors.length){
+    toast('Bitte ausfüllen: ' + errors.join(', '), 'error', 5000);
+    return;
+  }
+  const doc = buildPDF(data);
+  if(!doc) return;
+  openPDF(doc, buildFilename(data));
+  toast('PDF wird geöffnet — oben rechts auf "PDF speichern" klicken', 'success', 5000);
+});
+
+$('#btn-send').addEventListener('click', () => {
+  const data = collectData();
+  const errors = validate(data, true);
+  if(errors.length){
+    toast('Bitte ausfüllen: ' + errors.join(', '), 'error', 5000);
+    return;
+  }
+
+  const doc = buildPDF(data);
+  if(!doc) return;
+  const filename = buildFilename(data);
+
+  // 1. PDF in neuem Tab öffnen (iframe-kompatibel)
+  openPDF(doc, filename);
+
+  // 2. mailto-Link mit Anweisung
+  const subject = encodeURIComponent(`Ihre Aufklärungsdokumentation – ÉLEVÉ Ästhetik`);
+  const body = encodeURIComponent(
+`Liebe ${data.p_vorname || 'Patientin'},
+
+vielen Dank für Ihren Besuch bei ÉLEVÉ Ästhetik.
+
+Im Anhang finden Sie die heute unterzeichnete Aufklärungs- und Einwilligungsdokumentation zu Ihrer Botulinumtoxin-Behandlung für Ihre Unterlagen.
+
+Sollten Sie nach der Behandlung Fragen haben oder ungewöhnliche Symptome bemerken, melden Sie sich bitte umgehend.
+
+Herzliche Grüße
+Wiebke Wedler
+ÉLEVÉ Ästhetik · Halle (Saale)
+
+— —
+Bitte hängen Sie die soeben heruntergeladene Datei "${filename}" an diese E-Mail an, bevor Sie sie versenden.`
+  );
+
+  setTimeout(() => {
+    window.location.href = `mailto:${encodeURIComponent(data.p_email)}?subject=${subject}&body=${body}`;
+    toast('PDF gespeichert. E-Mail-Programm wird geöffnet — bitte PDF anhängen.', 'success', 6000);
+  }, 400);
+});
+
+$('#btn-reset').addEventListener('click', () => {
+  if(!confirm('Formular wirklich zurücksetzen? Alle Eingaben gehen verloren.')) return;
+  $$('[data-key]').forEach(el => {
+    if(el.type === 'checkbox' || el.type === 'radio') el.checked = false;
+    else if(el.dataset.key !== 'ort') el.value = '';
+  });
+  padPat.clear();
+  padArzt.clear();
+  padHonorar.clear();
+  padHonorarArzt.clear();
+  refreshDateTime();
+  window.scrollTo({top:0, behavior:'smooth'});
+  toast('Formular zurückgesetzt', 'success');
+});
+
+}); // end window.addEventListener('load', initApp)
+
+</script>
+</body>
+</html>
